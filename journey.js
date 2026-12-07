@@ -10,15 +10,81 @@ let journeyIndex=0,journeyTarget=0,journeyPhase='idle',journeyTimer=null,journey
 // Sons du métro : les fichiers ont été adaptés à la durée des mouvements.
 const journeySounds=Object.fromEntries(Object.entries({roulement:'roulement.mp3',ouverture:'ouverture.mp3',fermeture:'fermeture.mp3'}).map(([type,file])=>{const sound=new Audio('assets/parcours/audio/'+file);sound.preload='auto';sound.volume=type==='roulement'?.14:.22;return [type,sound];}));
 let journeyAudio=null;
+// Précharge les décors : aucune image ne doit être décodée au milieu du trajet.
+const journeyScenery=[0,1,2].map(i=>{const img=new Image();img.src='assets/parcours/station-'+i+'.svg';return img;});
+const journeyView=document.querySelector('#journey-view');
+const journeyBuilding=document.querySelector('#journey-building');
+const journeyDeparture=document.querySelector('#journey-departure');
+function journeyVisualPhase(phase){journeyView.dataset.phase=phase;}
+
 function sonMetro(type){stopMetro();const sound=journeySounds[type];if(!sound)return;journeyAudio=sound;sound.currentTime=0;sound.play().catch(()=>{});}
 function stopMetro(){if(journeyAudio){journeyAudio.pause();journeyAudio.currentTime=0;journeyAudio=null;}}
 function journeyText(id,value){document.getElementById(id).textContent=value;}
 function renderJourney(i){const d=journeyStops[i];journeyText('journey-date',d.date);journeyText('journey-type',d.type);journeyText('journey-name',d.name);journeyText('journey-place',d.place);journeyText('journey-description',d.description);const logo=document.querySelector('#journey-logo');logo.hidden=!d.logo;if(d.logo){logo.src='assets/parcours/'+d.logo;logo.alt='Logo — '+d.place;}const exp=document.querySelector('#journey-experience');exp.hidden=!d.company;if(d.company){journeyText('journey-company',d.company);journeyText('journey-period',d.period);document.querySelector('#journey-company-logo').src='assets/parcours/'+d.companyLogo;document.querySelector('#journey-missions').replaceChildren(...d.missions.map(t=>{const el=document.createElement('li');el.textContent=t;return el;}));}document.querySelector('#journey-tags').replaceChildren(...d.tags.map(t=>{const el=document.createElement('span');el.textContent=t;return el;}));}
-function journeyControls(){const busy=journeyPhase!=='arrived';journeyButtons.forEach((b,i)=>{b.disabled=busy;b.toggleAttribute('data-target',i===journeyTarget);if(!busy&&i===journeyIndex)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});journeyPrev.disabled=busy||journeyIndex===0;journeyNext.disabled=busy||journeyIndex===2;journeySkip.hidden=!['closing','moving','opening'].includes(journeyPhase);}
-function arriveJourney(token,immediate=false){if(token!==journeyGeneration)return;clearTimeout(journeyTimer);stopMetro();journeyPhase='opening';journeyIndex=journeyTarget;journeyTrain.style.transition='none';journeyTrain.style.left=(journeyIndex*50)+'%';journeyTrain.style.opacity=0;journeyScene.classList.remove('travelling','first-trip');document.querySelector('#journey-building').src='assets/parcours/station-'+journeyIndex+'.svg';journeyText('journey-platform-sign','0'+(journeyIndex+1)+' / '+journeyStops[journeyIndex].short);journeyText('journey-display','ARRIVÉE · '+journeyStops[journeyIndex].short);journeyText('journey-status','Arrivée en station');sonMetro('ouverture');renderJourney(journeyIndex);journeyScene.classList.add('doors-open');journeyControls();const done=()=>{if(token!==journeyGeneration)return;journeyPhase='arrived';journeyDetail.setAttribute('aria-busy','false');journeyDetail.classList.remove('arrived');void journeyDetail.offsetWidth;journeyDetail.classList.add('arrived');journeyText('journey-status','Vous êtes ici · 0'+(journeyIndex+1));journeyControls();};if(immediate||reducedMotion.matches)done();else journeyTimer=setTimeout(done,1060);}
-function travelJourney(target,first=false){if(!first&&(journeyPhase!=='arrived'||target===journeyIndex))return;if(target<0||target>2)return;clearTimeout(journeyTimer);const token=++journeyGeneration;journeyTarget=target;journeyPhase='closing';journeyScene.classList.remove('doors-open','travelling','first-trip');journeyScene.style.setProperty('--direction',first||target>=journeyIndex?-1:1);journeyDetail.setAttribute('aria-busy','true');journeyDetail.classList.remove('arrived');journeyText('journey-status','Départ vers '+journeyStops[target].short);journeyText('journey-display','PROCHAIN ARRÊT · '+journeyStops[target].short);journeyControls();if(!first)sonMetro('fermeture');const move=()=>{if(token!==journeyGeneration)return;journeyPhase='moving';document.querySelector('#journey-departure').src='assets/parcours/station-'+journeyIndex+'.svg';document.querySelector('#journey-building').src='assets/parcours/station-'+target+'.svg';journeyScene.classList.toggle('first-trip',first);journeyScene.classList.add('travelling');journeyTrain.style.transition='none';journeyTrain.style.left=(first?-17:journeyIndex*50)+'%';journeyTrain.style.opacity=1;void journeyTrain.offsetWidth;journeyTrain.style.transition='left 3s cubic-bezier(.4,0,.25,1)';journeyTrain.style.left=(target*50)+'%';journeyText('journey-status','En route · '+journeyStops[target].short);sonMetro('roulement');journeyControls();journeyTimer=setTimeout(()=>arriveJourney(token),3000);};if(reducedMotion.matches){arriveJourney(token,true);return;}if(first)move();else journeyTimer=setTimeout(move,1060);}
-function demarrerParcours(){journeyIndex=0;document.querySelector('#journey-building').src='assets/parcours/station-0.svg';renderJourney(0);travelJourney(0,true);}
-function arreterParcours(){clearTimeout(journeyTimer);journeyGeneration++;journeyPhase='idle';stopMetro();journeyScene.classList.remove('travelling','doors-open','first-trip');}
+function journeyControls(){const busy=journeyPhase!=='arrived';journeyButtons.forEach((b,i)=>{b.disabled=busy;b.toggleAttribute('data-target',i===journeyTarget);if(!busy&&i===journeyIndex)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});journeyPrev.disabled=busy||journeyIndex===0;journeyNext.disabled=busy||journeyIndex===2;journeySkip.hidden=!['closing','moving'].includes(journeyPhase);}
+// Le trajet ne modifie jamais les textes. La fiche reste invisible jusqu'à l'ouverture complète.
+function arriveJourney(token,immediate=false){
+  if(token!==journeyGeneration || journeyPhase==='arrived')return;
+  clearTimeout(journeyTimer);stopMetro();
+  journeyPhase='opening';journeyIndex=journeyTarget;
+  journeyVisualPhase('opening');
+  journeyTrain.style.transition='none';journeyTrain.style.left=(journeyIndex*50)+'%';journeyTrain.style.opacity=0;
+  journeyScene.classList.remove('travelling','first-trip');
+  journeyBuilding.src=journeyScenery[journeyIndex].src;
+  journeyText('journey-platform-sign','0'+(journeyIndex+1)+' / '+journeyStops[journeyIndex].short);
+  journeyText('journey-display','ARRIVÉE · '+journeyStops[journeyIndex].short);
+  journeyText('journey-status','Arrivée en station');
+  sonMetro('ouverture');renderJourney(journeyIndex);
+  journeyScene.classList.add('doors-open');journeyControls();
+  const done=()=>{
+    if(token!==journeyGeneration)return;
+    journeyPhase='arrived';journeyVisualPhase('arrived');
+    journeyDetail.setAttribute('aria-busy','false');
+    journeyDetail.classList.add('arrived');
+    journeyText('journey-status','Vous êtes ici · 0'+(journeyIndex+1));
+    journeyControls();
+  };
+  // « Passer » saute le roulement mais laisse les portes s'ouvrir avant la fiche.
+  if(reducedMotion.matches)done();else journeyTimer=setTimeout(done,1060);
+}
+function travelJourney(target,first=false){
+  if(!first&&(journeyPhase!=='arrived'||target===journeyIndex))return;
+  if(target<0||target>2)return;
+  clearTimeout(journeyTimer);const token=++journeyGeneration;
+  journeyTarget=target;journeyPhase='closing';journeyVisualPhase(first?'boarding':'closing');
+  journeyScene.classList.remove('doors-open','travelling','first-trip');
+  journeyScene.style.setProperty('--direction',first||target>=journeyIndex?-1:1);
+  journeyDetail.setAttribute('aria-busy','true');journeyDetail.classList.remove('arrived');
+  journeyText('journey-status','Départ vers '+journeyStops[target].short);
+  journeyText('journey-display','PROCHAIN ARRÊT · '+journeyStops[target].short);
+  journeyControls();if(!first)sonMetro('fermeture');
+  const move=()=>{
+    if(token!==journeyGeneration)return;
+    journeyPhase='moving';journeyVisualPhase('moving');
+    journeyDeparture.src=journeyScenery[journeyIndex].src;
+    journeyBuilding.src=journeyScenery[target].src;
+    journeyScene.classList.toggle('first-trip',first);
+    journeyScene.classList.add('travelling');
+    journeyTrain.style.transition='none';journeyTrain.style.left=(first?-17:journeyIndex*50)+'%';journeyTrain.style.opacity=1;
+    void journeyTrain.offsetWidth;
+    journeyTrain.style.transition='left 3s cubic-bezier(.42,0,.58,1)';journeyTrain.style.left=(target*50)+'%';
+    journeyText('journey-status','En route · '+journeyStops[target].short);
+    sonMetro('roulement');journeyControls();
+    journeyTimer=setTimeout(()=>arriveJourney(token),3000);
+  };
+  if(reducedMotion.matches){arriveJourney(token,true);return;}
+  if(first)move();else journeyTimer=setTimeout(move,1060);
+}
+function demarrerParcours(){
+  journeyIndex=0;journeyVisualPhase('boarding');
+  journeyDetail.classList.remove('arrived');journeyDetail.setAttribute('aria-busy','true');
+  journeyBuilding.src=journeyScenery[0].src;renderJourney(0);travelJourney(0,true);
+}
+function arreterParcours(){
+  clearTimeout(journeyTimer);journeyGeneration++;journeyPhase='idle';journeyVisualPhase('idle');stopMetro();
+  journeyDetail.classList.remove('arrived');journeyDetail.setAttribute('aria-busy','true');
+  journeyScene.classList.remove('travelling','doors-open','first-trip');
+}
 function ouvrirParcours(){lastSelected=2;jouerSon('validation');transitionProfil(true,'parcours');}
 journeyButtons.forEach((b,i)=>b.addEventListener('click',()=>travelJourney(i)));journeyPrev.addEventListener('click',()=>travelJourney(journeyIndex-1));journeyNext.addEventListener('click',()=>travelJourney(journeyIndex+1));journeySkip.addEventListener('click',()=>arriveJourney(journeyGeneration,true));
 document.addEventListener('keydown',e=>{if(!document.body.classList.contains('journey-active')||!panel.hidden||journeyPhase!=='arrived'||e.target.closest?.('footer'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();travelJourney(journeyIndex+(e.key==='ArrowRight'?1:-1));}});
