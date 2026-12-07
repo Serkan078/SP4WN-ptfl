@@ -1,0 +1,56 @@
+/* Écran-titre SP4WN : éléments séparés, aucun visuel aplati. */
+body.intro-active {overflow:hidden;}
+#intro[hidden]{display:none!important}
+#intro {position:fixed;inset:0;z-index:100;isolation:isolate;overflow:hidden;background:#080808;display:grid;place-items:center;min-height:100dvh;color:#f5f5f0;}
+.intro-city {position:absolute;inset:0;z-index:-3;background:linear-gradient(90deg,#08080866,#08080833),url('assets/ville.webp') center/cover no-repeat;opacity:.68;animation:intro-city-drift 16s ease-in-out infinite alternate;}
+.intro-red {position:absolute;inset:-12%;z-index:-2;background:radial-gradient(circle,#080808 1.5px,transparent 2px) 0 0/8px 8px,#e60012;clip-path:polygon(0 0,88% 0,60% 48%,72% 48%,38% 100%,0 100%);animation:intro-red-in .75s cubic-bezier(.15,.85,.25,1) both;}
+.intro-shadow {position:absolute;inset:0;z-index:-1;background:#080808;clip-path:polygon(0 0,39% 0,0 27%,0 100%,0 100%,64% 100%,100% 67%,100% 100%,0 100%);opacity:.9;}
+.intro-streaks {position:absolute;inset:-20%;z-index:-1;pointer-events:none;background:repeating-linear-gradient(145deg,transparent 0 10%,#f5f5f0 10.1% 10.25%,transparent 10.4% 19%);mask-image:linear-gradient(135deg,#000 0%,transparent 32%,transparent 69%,#000 100%);animation:intro-lines 8s linear infinite;opacity:.8;}
+.intro-ink {position:absolute;width:clamp(170px,31vw,440px);top:-12%;left:-6%;transform:rotate(-8deg);pointer-events:none;}
+.intro-star {position:absolute;width:clamp(100px,17vw,260px);right:10%;top:12%;opacity:.9;transform:rotate(12deg);pointer-events:none;}
+.intro-content {position:relative;display:grid;justify-items:center;align-content:center;width:min(78vw,750px);text-align:center;gap:12px;transform:translateY(-3vh);}
+.intro-logo {width:min(60vw,490px);max-height:46vh;object-fit:contain;filter:drop-shadow(3px 4px 0 #f5f5f0) drop-shadow(-2px -2px 0 #f5f5f0) drop-shadow(9px 10px 0 #080808);animation:intro-logo-in .72s .1s cubic-bezier(.15,.9,.2,1.18) both;}
+.intro-tag {margin:0;padding:5px 25px;background:#080808;color:#f5f5f0;letter-spacing:.25em;font-size:clamp(10px,1.2vw,15px);font-weight:900;transform:rotate(-4deg);animation:intro-tag-in .35s .55s both;}
+#intro-start {position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:15px;min-height:58px;min-width:min(76vw,350px);padding:14px 35px;margin-top:clamp(15px,4vh,44px);border:0;background:transparent;color:#080808;font-size:clamp(15px,2vw,23px);font-weight:1000;font-style:italic;letter-spacing:.06em;transform:rotate(-4deg);animation:intro-button-in .45s .7s both;}
+#intro-start::before,#intro-start::after {content:'';position:absolute;inset:0;z-index:-1;clip-path:polygon(5% 3%,100% 0,95% 95%,0 100%);background:#f5f5f0;}
+#intro-start::before {background:#080808;transform:translate(6px,6px);z-index:-2;}
+#intro-start span {color:#e60012;animation:intro-arrow 1.25s ease-in-out infinite;}
+#intro-start:hover::after,#intro-start:focus-visible::after {background:#080808;box-shadow:none;}
+#intro-start:hover,#intro-start:focus-visible {color:#f5f5f0;}
+#intro-start:hover::before,#intro-start:focus-visible::before {background:#f5f5f0;}
+.intro-caption {position:absolute;bottom:5%;left:5%;font-size:11px;letter-spacing:.14em;font-weight:900;}
+.intro-caption b {color:#ff4050;}
+.intro-help {position:absolute;bottom:5%;right:5%;font-size:12px;}
+#intro-skip {display:none;position:absolute;z-index:8;right:4%;bottom:4%;border:1px solid #f5f5f0;background:#080808;padding:8px 15px;font-size:12px;font-weight:bold;}
+.intro-swipe {position:absolute;inset:0;pointer-events:none;z-index:5;transform:translateX(-150%) skewX(-18deg);background:#e60012;box-shadow:25px 0 0 #f5f5f0,48px 0 0 #080808;}
+#intro.entering {background:transparent;pointer-events:auto;animation:intro-cut 1.18s .18s cubic-bezier(.65,0,.2,1) both;}
+#intro.entering .intro-content {animation:intro-logo-out .48s both;}
+#intro.entering .intro-swipe {animation:intro-swipe .95s .04s cubic-bezier(.5,.05,.22,1) both;}
+/* Le bouton Passer reste au-dessus du masque, dans une couche indépendante. */
+body.intro-active #intro-skip:not([hidden]){display:block;position:fixed;z-index:101;}
+body.intro-active:not(.intro-entering) #screen{visibility:hidden;}
+body.intro-entering #screen .city {animation:menu-city-in .95s .48s both;}
+body.intro-entering #screen .dots,body.intro-entering #screen .ink {animation:menu-decor-in .6s .45s both;}
+body.intro-entering #screen .character {animation:menu-character-in .76s .82s cubic-bezier(.14,.83,.25,1.1) both;}
+body.intro-entering #screen .identity {animation:menu-identity-in .52s .88s cubic-bezier(.12,.85,.25,1) both;}
+body.intro-entering #screen .portrait .burst,body.intro-entering #screen .portrait .rays,body.intro-entering #screen .portrait .speedlines {animation:menu-decor-in .52s 1.12s both;}
+body.intro-entering #screen .nav-label {animation:menu-item-in .35s 1.15s both;}
+body.intro-entering #screen .menu-item {animation:menu-item-in .43s calc(1.24s + var(--intro-order,0)*.105s) cubic-bezier(.12,.86,.25,1) both;}
+body.intro-entering #screen footer,body.intro-entering #screen header,body.intro-entering #screen .fall,body.intro-entering #screen .exclaim {animation:menu-decor-in .45s 1.85s both;}
+@keyframes intro-city-drift {from{transform:scale(1.04) translateX(-1%)}to{transform:scale(1.1) translateX(1%)}}
+@keyframes intro-red-in {from{translate:-100% 0}to{translate:0 0}}
+@keyframes intro-lines {to{background-position:180px 100px}}
+@keyframes intro-logo-in {from{opacity:0;scale:.68;rotate:-12deg;translate:0 25px}to{opacity:1;scale:1;rotate:-4deg;translate:0 0}}
+@keyframes intro-tag-in {from{opacity:0;translate:-35px 0}to{opacity:1;translate:0 0}}
+@keyframes intro-button-in {from{opacity:0;translate:25px 15px}to{opacity:1;translate:0 0}}
+@keyframes intro-arrow {50%{translate:5px 0}}
+@keyframes intro-logo-out {to{opacity:0;scale:1.3;translate:0 -80px;rotate:8deg}}
+@keyframes intro-swipe {0%{transform:translateX(-150%) skewX(-18deg)}55%{transform:translateX(0) skewX(-18deg) scaleX(1.4)}100%{transform:translateX(150%) skewX(-18deg)}}
+@keyframes intro-cut {0%,30%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}100%{clip-path:polygon(120% 0,120% 0,100% 100%,100% 100%)}}
+@keyframes menu-city-in {from{clip-path:polygon(0 0,0 0,0 100%,0 100%);opacity:0}to{opacity:.84;clip-path:polygon(0 13%,100% 0,85% 100%,0 100%)}}
+@keyframes menu-character-in {from{opacity:0;translate:-90px 110px;scale:.9}to{opacity:1;translate:0 0;scale:1}}
+@keyframes menu-identity-in {from{opacity:0;translate:-80px -25px;rotate:-8deg}to{opacity:1;translate:0 0;rotate:0deg}}
+@keyframes menu-item-in {from{opacity:0;translate:120px 0;rotate:3deg;clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}to{opacity:1;translate:0 0;rotate:0deg;clip-path:polygon(-10% -15%,110% -15%,110% 115%,-10% 115%)}}
+@keyframes menu-decor-in {from{opacity:0}}
+@media(max-width:850px){.intro-logo{width:min(72vw,390px)}.intro-content{width:90vw}.intro-star{right:4%;top:18%}.intro-help{display:none}.intro-caption{bottom:4%}.intro-red{clip-path:polygon(0 0,100% 0,85% 25%,100% 25%,20% 100%,0 100%)} }
+@media(prefers-reduced-motion:reduce){#intro *,#intro,body.intro-entering #screen *{animation:none!important} #intro.entering{opacity:0}}

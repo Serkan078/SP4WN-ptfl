@@ -1,0 +1,77 @@
+/* 13 — Zones interactives fixes, habillage animé indépendant. */
+.menu-item { flex:none; }
+.menu-art {position:absolute;inset:0;display:flex;align-items:center;padding:1px 5% 1px 13%;isolation:isolate;pointer-events:none;transition:transform .22s cubic-bezier(.18,.8,.25,1);}
+.menu-art * {pointer-events:none;}
+.menu-item[aria-pressed=true] {z-index:2;}
+.menu-item[aria-pressed=true] .menu-art {transform:translateX(-13px) rotate(-1.7deg) scale(1.02);}
+.hint {height:49px;flex:none;overflow:hidden;}
+/* 14 — CV : même langage graphique, surface de clic immobile. */
+.cv {position:relative;isolation:isolate;overflow:hidden;transition:background .22s ease,color .22s ease;}
+.cv-label {display:inline-flex;align-items:center;gap:4px;position:relative;z-index:1;transition:translate .2s ease;}
+.cv-arrow {display:inline-block;animation:cv-invite 5s ease-in-out infinite;}
+.cv::before {content:'';position:absolute;inset:-25% auto -25% 0;width:38%;background:#c9f4ff;mix-blend-mode:difference;transform:translateX(-150%) skewX(-22deg);pointer-events:none;z-index:2;}
+.cv:is(:hover,:focus-visible) {background:var(--red);color:var(--paper);}
+.cv:is(:hover,:focus-visible) .cv-label {translate:2px 0;}
+.cv:is(:hover,:focus-visible)::before {animation:cv-sweep .65s cubic-bezier(.2,.8,.25,1) both;}
+.cv:active .cv-label {translate:0 2px;}
+@keyframes cv-invite {0%,76%,100%{translate:0 0}84%,94%{translate:0 3px}89%{translate:0 -1px}}
+@keyframes cv-sweep {to{transform:translateX(350%) skewX(-22deg)}}
+/* 15 — Décor vivant : mouvements légers et désynchronisés. */
+body:not(.intro-active) .screen .city {animation:city-breathe 24s ease-in-out infinite alternate;}
+body:not(.intro-active) .screen .speedlines {animation:lines-breathe 8s ease-in-out infinite;}
+body:not(.intro-active) .screen .burst {animation:burst-breathe 6s ease-in-out infinite;}
+body:not(.intro-active) .screen .rays {animation:rays-breathe 4.5s ease-in-out infinite;}
+body:not(.intro-active) .screen .exclaim {animation:exclaim-breathe 7s ease-in-out infinite;}
+.living-motifs {position:absolute;inset:0;pointer-events:none;z-index:-1;}
+.motif {position:absolute;object-fit:contain;pointer-events:none;}
+.motif-star {left:46%;top:44%;width:clamp(40px,5vw,72px);rotate:16deg;opacity:.7;}
+body.intro-active .living-motifs {opacity:0;}
+body:not(.intro-active) .living-motifs {animation:motifs-in .7s ease both;}
+body:not(.intro-active) .motif-star {animation:star-drift 8s ease-in-out infinite;}
+@keyframes city-breathe {from{background-position:49% 50%}to{background-position:54% 51%}}
+@keyframes lines-breathe {0%,100%{opacity:.55}50%{opacity:.72}}
+@keyframes burst-breathe {0%,100%{scale:1;rotate:0deg}50%{scale:1.07;rotate:4deg}}
+@keyframes rays-breathe {0%,100%{translate:0 0}50%{translate:0 -5px;scale:1.06}}
+@keyframes exclaim-breathe {0%,100%{rotate:0deg}50%{rotate:5deg;translate:0 -4px}}
+@keyframes motifs-in {from{opacity:0}to{opacity:1}}
+@keyframes star-drift {0%,100%{scale:1;rotate:16deg}50%{scale:1.08;rotate:23deg;translate:0 -5px}}
+@media(max-width:850px){.menu-item[aria-pressed=true] .menu-art{transform:translateX(-5px) rotate(-1deg) scale(1.01)}.living-motifs{display:none;}}
+@media(prefers-reduced-motion:reduce){.cv-arrow,.cv::before,.screen .city,.screen .speedlines,.screen .burst,.screen .rays,.screen .exclaim,.living-motifs,.motif{animation:none!important}.menu-art{transition:none!important}}
+
+/* 16 — Curseur SP4WN : deux états, sans modifier les zones interactives.
+   La pointe reste à (3,2). Sur mobile et pour le texte, curseur natif. */
+@media (hover:hover) and (pointer:fine) {
+  :root { --cursor-sp4wn:url('assets/curseur.png') 3 2, auto;
+          --cursor-action:url('assets/curseur-action.png') 3 2, pointer; }
+  body {cursor:var(--cursor-sp4wn);}
+  button:not(:disabled), a[href], input[type=range]:not(:disabled), label[for] {cursor:var(--cursor-action);}
+  button:disabled, input:disabled {cursor:not-allowed;}
+  input:not([type=range]):not(:disabled), textarea, [contenteditable=true] {cursor:text;}
+}
+/* 17 — Identité vivante : deux mouvements décalés, sans toucher au cadrage.
+   Les transformations de l'intro restent prioritaires jusqu'à sa fin. */
+body:not(.intro-active) .identity h1 img:first-child {
+  transform-origin:30% 65%; animation:sp4wn-name-breathe 7s ease-in-out infinite;
+}
+body:not(.intro-active) .identity h1 img:nth-child(2) {
+  transform-origin:65% 35%; animation:sp4wn-surname-breathe 7s .2s ease-in-out infinite;
+}
+body:not(.intro-active) .character {
+  animation:sp4wn-character-breathe 5.8s ease-in-out infinite;
+}
+@keyframes sp4wn-name-breathe {
+  0%,100% {translate:0 0;rotate:0deg;}
+  45%,55% {translate:0 -3px;rotate:-.65deg;}
+}
+@keyframes sp4wn-surname-breathe {
+  0%,100% {translate:0 0;rotate:0deg;}
+  45%,55% {translate:1px 2px;rotate:.55deg;}
+}
+@keyframes sp4wn-character-breathe {
+  0%,100% {translate:0 0;}
+  50% {translate:0 5px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  body:not(.intro-active) .identity h1 img,
+  body:not(.intro-active) .character {animation:none!important;}
+}

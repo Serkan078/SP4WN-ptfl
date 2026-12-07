@@ -1,0 +1,1 @@
+Dépose ici tes fichiers MP3 autorisés. Ensuite lance actualiser-playlist.bat à la racine du site, ou édite playlist.js manuellement. Aucun visiteur ne peut ajouter de musique depuis le site.

@@ -1,0 +1,113 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SP4WN — Menu principal</title><link rel="icon" type="image/png" href="assets/favicon.png"><link rel="shortcut icon" href="assets/favicon.ico"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="intro.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="profile.css"><link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="skills.css"><link rel="stylesheet" href="journey.css"></head><body class="intro-active">
+<!-- Écran-titre animé, indépendant du menu principal. -->
+<section id="intro" aria-label="Écran-titre SP4WN">
+  <div class="intro-city" aria-hidden="true"></div><div class="intro-red" aria-hidden="true"></div><div class="intro-shadow" aria-hidden="true"></div><div class="intro-streaks" aria-hidden="true"></div>
+  <img class="intro-ink" src="assets/coins-rouges.webp" alt=""><img class="intro-star" src="assets/etoile-manga.webp" alt="">
+  <div class="intro-content"><img class="intro-logo" src="assets/sp4wn.png" alt="SP4WN"><p class="intro-tag">PORTFOLIO / 2026</p><button id="intro-start"><span aria-hidden="true">▶</span> PRESS ANY KEY</button></div>
+  <span class="intro-caption">SP4WN <b>/</b> 2026</span><span class="intro-help">Clic ou touche pour entrer</span><div class="intro-swipe" aria-hidden="true"></div>
+</section>
+<button id="intro-skip" hidden>Passer · Échap</button>
+<main class="screen" id="screen" inert>
+  <!-- Fond graphique : aplats, ville et trame imprimée. -->
+  <div class="city" aria-hidden="true"></div><div class="dots" aria-hidden="true"></div>
+  <svg class="ink" viewBox="0 0 450 250" aria-hidden="true"><path fill="#080808" d="M0 0H450L340 22 397 42 295 55 320 92 230 71 195 140 175 95 92 200 98 105 0 170Z"/><g fill="#080808"><circle cx="322" cy="112" r="11"/><ellipse cx="250" cy="167" rx="8" ry="19" transform="rotate(40 250 167)"/><circle cx="126" cy="213" r="7"/><path d="M358 81l40 23-45-7Z"/></g></svg>
+  <header><img class="brand" src="assets/sp4wn.png" alt="SP4WN"><span>PORTFOLIO <b> / 2026</b></span></header>
+  <section class="identity" aria-label="Serkan Coban, développeur web en formation"><h1><img src="assets/nom.svg" alt="Serkan"><img src="assets/nom2.svg" alt="Coban"></h1><p class="role">DÉVELOPPEUR WEB</p><p class="study">BTS SIO · SLAM</p></section>
+  <div class="portrait" aria-hidden="true"><div class="speedlines"></div><div class="living-motifs" aria-hidden="true"><img class="motif motif-star" src="assets/motifs/etoile.webp" alt=""></div><img class="character" src="assets/personnage.png" alt=""><img class="burst" src="assets/etoile-manga.webp" alt=""><img class="rays" src="assets/eclats-blancs.webp" alt=""></div>
+  <nav aria-label="Navigation principale" class="nav"><p class="nav-label">MENU PRINCIPAL</p><button class="menu-item" data-index="0" aria-label="À propos" aria-pressed="false"><span class="menu-art"><span class="num">01</span><img src="assets/menu-0.svg" alt="À propos"><span class="arrow">▶</span><span class="selection-sweep" aria-hidden="true"></span></span></button>
+<button class="menu-item" data-index="1" aria-label="Compétences" aria-pressed="false"><span class="menu-art"><span class="num">02</span><img src="assets/menu-1.svg" alt="Compétences"><span class="arrow">▶</span><span class="selection-sweep" aria-hidden="true"></span></span></button>
+<button class="menu-item" data-index="2" aria-label="Parcours" aria-pressed="false"><span class="menu-art"><span class="num">03</span><img src="assets/menu-2.svg" alt="Parcours"><span class="arrow">▶</span><span class="selection-sweep" aria-hidden="true"></span></span></button>
+<button class="menu-item" data-index="3" aria-label="Projets" aria-pressed="false"><span class="menu-art"><span class="num">04</span><img src="assets/menu-3.svg" alt="Projets"><span class="arrow">▶</span><span class="selection-sweep" aria-hidden="true"></span></span></button>
+<button class="menu-item" data-index="4" aria-label="Veille" aria-pressed="false"><span class="menu-art"><span class="num">05</span><img src="assets/menu-4.svg" alt="Veille"><span class="arrow">▶</span><span class="selection-sweep" aria-hidden="true"></span></span></button>
+<button class="menu-item" data-index="5" aria-label="Contact" aria-pressed="false"><span class="menu-art"><span class="num">06</span><img src="assets/menu-5.svg" alt="Contact"><span class="arrow">▶</span><span class="selection-sweep" aria-hidden="true"></span></span></button><div class="hint" aria-live="polite" id="hint"></div></nav>
+  <button type="button" class="fall" id="stickman" aria-label="Petit personnage"><img src="assets/chute.webp" alt=""></button><img class="exclaim" src="assets/exclamations-rouges.webp" alt="" aria-hidden="true">
+  <!-- Vue Profil : même lecteur audio, aucune nouvelle page HTML à charger. -->
+  <section id="profile-view" class="profile-view" aria-labelledby="profile-title" hidden>
+    <div class="profile-bg" aria-hidden="true"></div>
+    <div class="profile-left">
+      <h1 id="profile-title" class="profile-title"><img src="assets/menu-0.svg" alt="Profil"></h1>
+      <div class="profile-photo"><img src="assets/profil/portrait.png" alt="Portrait de Serkan Coban en noir et blanc, sur un fond étoilé"><img class="profile-star" src="assets/motifs/etoile.webp" alt=""></div>
+      <div class="profile-name"><img src="assets/nom.svg" alt="Serkan"><img src="assets/nom2.svg" alt="Coban"></div>
+      <div class="profile-id"><b>19 ANS</b><span>BTS SIO · SLAM</span></div>
+    </div>
+    <div class="profile-right">
+      <section class="profile-bio">
+        <h2 class="profile-heading">QUI SUIS-JE<span> ?</span></h2>
+        <p>Je suis étudiant en deuxième année de BTS SIO, option SLAM, à la Business School CSND de Limas. Passionné par l’informatique depuis plusieurs années, j’ai commencé par le hardware avant de découvrir le développement.</p>
+        <p>Ce qui me plaît, c’est de créer des sites et des applications qui ont une vraie identité, de comprendre comment ils fonctionnent et de trouver des solutions par moi-même. Je souhaite poursuivre en licence informatique en alternance et évoluer dans le développement.</p>
+      </section>
+      <section class="profile-interests" aria-labelledby="interests-title">
+        <h2 id="interests-title" class="profile-heading profile-heading-red">EN DEHORS DU CODE</h2>
+        <div class="passion-tabs" role="group" aria-label="Découvrir mes passions">
+          <button type="button" class="passion-tab" data-passion="0" aria-pressed="true">Guitare</button><button type="button" class="passion-tab" data-passion="1" aria-pressed="false">Pilotage</button><button type="button" class="passion-tab" data-passion="2" aria-pressed="false">Montage</button><button type="button" class="passion-tab" data-passion="3" aria-pressed="false">Jeux</button><button type="button" class="passion-tab" data-passion="4" aria-pressed="false">Histoire</button>
+        </div>
+        <div class="passion-stage" id="passion-stage" data-passion="0">
+          <div class="passion-art" aria-hidden="true"><img id="passion-image" src="assets/profil/beck-guitare.jpg" alt=""><span class="passion-history" hidden>HIS<span>—</span>TOIRE</span></div>
+          <div class="passion-info" aria-live="polite"><span id="passion-number">01 / 05</span><h3 id="passion-title">Guitare électrique</h3><p id="passion-description">Le rock et la guitare électrique font partie de mon quotidien. J’aime découvrir de nouveaux morceaux et apprendre à les jouer.</p></div>
+        </div>
+      </section>
+    </div>
+  </section>
+  <!-- Compétences : inventaire interactif, une fiche par technologie. -->
+  <section id="skills-view" class="skills-view" aria-labelledby="skills-title" hidden>
+    <div class="skills-background" aria-hidden="true"></div>
+    <div class="skills-deck">
+      <h1 id="skills-title" class="skills-title"><img src="assets/menu-1.svg" alt="Compétences"><img class="skills-title-accent" src="assets/motifs/accent-trame.webp" alt=""></h1>
+      <div class="skills-groups" aria-label="Technologies">
+        <section class="skills-group"><h2>BACK-END &amp; DONNÉES</h2><div class="skill-cards" style="--count:3">
+          <button type="button" class="skill-card" data-skill="php" aria-pressed="true"><span class="skill-card-art"><span class="skill-card-image"><img src="assets/competences/php.png" alt=""></span><span class="skill-card-label">PHP</span></span></button>
+          <button type="button" class="skill-card" data-skill="laravel" aria-pressed="false"><span class="skill-card-art"><span class="skill-card-image"><img src="assets/competences/laravel.png" alt=""></span><span class="skill-card-label">Laravel</span></span></button>
+          <button type="button" class="skill-card" data-skill="sql" aria-pressed="false"><span class="skill-card-art"><span class="skill-card-image"><img src="assets/competences/sql.svg" alt=""></span><span class="skill-card-label">SQL</span></span></button>
+        </div></section>
+        <section class="skills-group"><h2>FRONT-END</h2><div class="skill-cards" style="--count:2">
+          <button type="button" class="skill-card" data-skill="html" aria-pressed="false"><span class="skill-card-art"><span class="skill-card-image"><img src="assets/competences/html.png" alt=""></span><span class="skill-card-label">HTML</span></span></button>
+          <button type="button" class="skill-card" data-skill="css" aria-pressed="false"><span class="skill-card-art"><span class="skill-card-image"><img src="assets/competences/css.png" alt=""></span><span class="skill-card-label">CSS</span></span></button>
+        </div></section>
+        <section class="skills-group"><h2>PROGRAMMATION</h2><div class="skill-cards" style="--count:2">
+          <button type="button" class="skill-card" data-skill="java" aria-pressed="false"><span class="skill-card-art"><span class="skill-card-image"><img src="assets/competences/java.png" alt=""></span><span class="skill-card-label">Java</span></span></button>
+          <button type="button" class="skill-card" data-skill="python" aria-pressed="false"><span class="skill-card-art"><span class="skill-card-image"><img src="assets/competences/python.png" alt=""></span><span class="skill-card-label">Python</span></span></button>
+        </div></section>
+        <section class="skills-group"><h2>OUTILS &amp; IDE</h2><div class="skill-cards" style="--count:4">
+          <button type="button" class="skill-card" data-skill="git" aria-pressed="false"><span class="skill-card-art"><span class="skill-card-image"><img src="assets/competences/git.svg" alt=""></span><span class="skill-card-label">Git</span></span></button>
+          <button type="button" class="skill-card" data-skill="github" aria-pressed="false"><span class="skill-card-art"><span class="skill-card-image"><img src="assets/competences/github.png" alt=""></span><span class="skill-card-label">GitHub</span></span></button>
+          <button type="button" class="skill-card" data-skill="jetbrains" aria-pressed="false"><span class="skill-card-art"><span class="skill-card-image"><img src="assets/competences/jetbrains.png" alt=""></span><span class="skill-card-label">JetBrains</span></span></button>
+          <button type="button" class="skill-card" data-skill="sublime" aria-pressed="false"><span class="skill-card-art"><span class="skill-card-image"><img src="assets/competences/sublime.png" alt=""></span><span class="skill-card-label">Sublime Text</span></span></button>
+        </div></section>
+      </div>
+    </div>
+    <article class="skills-detail" aria-labelledby="skill-name">
+      <img class="skills-stars" src="assets/motifs/chaine-etoiles.webp" alt="">
+      <div class="skill-detail-head"><span id="skill-category">BACK-END &amp; DONNÉES</span><span id="skill-count">01 / 11</span></div>
+      <div class="skill-showcase" id="skill-showcase" data-skill="php">
+        <div class="skill-starburst" aria-hidden="true"></div><div class="skill-logo-plate"><img id="skill-logo" src="assets/competences/php.png" alt=""></div>
+      </div>
+      <div id="skill-copy" class="skill-copy" aria-live="polite" aria-atomic="true"><h2 id="skill-name">PHP</h2><p id="skill-description"></p><h3>MA PRATIQUE</h3><p id="skill-practice"></p><div id="skill-tags" class="skill-tags"></div></div>
+    </article>
+  </section>
+  <!-- Parcours : trois stations, décors et portes indépendants. -->
+  <section id="journey-view" class="journey-view" aria-labelledby="journey-title" hidden>
+    <div class="journey-top"><h1 id="journey-title"><img src="assets/menu-2.svg" alt="Parcours"></h1><div class="journey-line"><div class="journey-line-head"><b><span>Ｓ</span> SP4WN LINE</b><span id="journey-status" role="status">Embarquement</span></div><div class="journey-stations"><div class="journey-track" aria-hidden="true"><i id="journey-train"></i></div><button data-stop="0" class="journey-stop" aria-label="Station Bac Pro SN, 2022 à 2025"><i>01</i><b>BAC PRO SN</b><small>2022 — 2025</small></button><button data-stop="1" class="journey-stop" aria-label="Station BTS SIO, 2025 à 2027"><i>02</i><b>BTS SIO</b><small>2025 — 2027</small></button><button data-stop="2" class="journey-stop future" aria-label="Station future, en construction"><i>03</i><b>FUTUR</b><small>EN CONSTRUCTION</small></button></div></div></div>
+    <div class="journey-layout">
+      <div class="journey-scene-wrap"><div id="journey-scene" class="journey-scene travelling" aria-hidden="true"><div class="journey-landscape"></div><img id="journey-departure" class="journey-departure" src="assets/parcours/station-0.svg" alt=""><img id="journey-building" class="journey-building" src="assets/parcours/station-0.svg" alt=""><div class="journey-speed"></div><div class="journey-cabin"><img class="journey-wagon" src="assets/parcours/wagon.svg" alt=""><div class="journey-doorway"><div class="journey-door left"><div class="journey-glass"></div><i></i><span></span></div><div class="journey-door right"><div class="journey-glass"></div><i></i><span></span></div></div><div class="journey-display"><i></i><span id="journey-display">PROCHAIN ARRÊT · BAC PRO SN</span></div></div><div class="journey-platform-sign" id="journey-platform-sign">01 / BAC PRO SN</div></div><div class="journey-controls"><button id="journey-prev" type="button">◀ Station précédente</button><button id="journey-skip" type="button">Passer le trajet »</button><button id="journey-next" type="button">Station suivante ▶</button></div></div>
+      <article id="journey-detail" class="journey-detail" aria-labelledby="journey-name" aria-busy="true"><div class="journey-card-top"><span id="journey-date">2022 — 2025</span><span id="journey-type">FORMATION</span></div><div class="journey-school"><div><h2 id="journey-name">Bac Pro SN RISC</h2><p id="journey-place">Lycée Louis Armand</p></div><img id="journey-logo" src="assets/parcours/louis-armand.webp" alt="Logo du lycée Louis Armand"></div><p id="journey-description"></p><div id="journey-experience" class="journey-experience"><div class="journey-exp-head"><img id="journey-company-logo" src="assets/parcours/compucity-complet.svg" alt=""><div><h3 id="journey-company"></h3><p id="journey-period"></p></div></div><ul id="journey-missions"></ul></div><div id="journey-tags" class="journey-tags"></div></article>
+    </div>
+  </section>
+  <div id="profile-wipe" aria-hidden="true" hidden><i></i><i></i><i></i></div>
+  <footer><button id="profile-back" type="button" hidden><span>◀</span> Retour au menu <kbd>Échap</kbd></button><span class="keyboard"><b>↑ ↓</b> Sélectionner &nbsp; <b>Entrée</b> Ouvrir</span><div class="radio-mini" aria-label="Commandes rapides de la radio"><button id="radio" class="radio" aria-expanded="false" aria-controls="radio-panel"><span class="radio-mini-brand">♫ SP4WN RADIO</span><span id="mini-title">Aucun morceau</span><span id="radio-indicator">＋</span></button><button id="mini-prev" aria-label="Morceau précédent" disabled>◀◀</button><button id="mini-play" aria-label="Lire" disabled>▶</button><button id="mini-next" aria-label="Morceau suivant" disabled>▶▶</button></div><a class="cv" href="CV.pdf" download><span class="cv-label">Télécharger le CV <span class="cv-arrow" aria-hidden="true">↓</span></span></a></footer>
+  <!-- SP4WN RADIO : le lecteur reste unique, même lorsque son panneau est fermé. -->
+  <aside class="radio-panel" id="radio-panel" aria-label="SP4WN Radio" hidden>
+    <div class="radio-head"><div><span class="radio-kicker">SP4WN / SOUND SYSTEM</span><h2>RaDiO<span>!</span></h2></div><button id="radio-close" aria-label="Fermer la radio">×</button></div>
+    <div class="radio-main"><div class="radio-deck">
+      <div class="radio-record" aria-hidden="true"><div class="record-disc"><span>SP4WN</span></div></div>
+      <div class="radio-track"><span class="radio-kicker">NOW PLAYING</span><strong id="track-title">Aucun morceau</strong><small id="track-detail">Playlist SP4WN</small><div class="radio-bars" aria-hidden="true"><i style="--i:0;--h:8px"></i><i style="--i:1;--h:17px"></i><i style="--i:2;--h:11px"></i><i style="--i:3;--h:24px"></i><i style="--i:4;--h:14px"></i><i style="--i:5;--h:30px"></i><i style="--i:6;--h:18px"></i><i style="--i:7;--h:10px"></i><i style="--i:8;--h:26px"></i><i style="--i:9;--h:15px"></i><i style="--i:10;--h:21px"></i><i style="--i:11;--h:8px"></i><i style="--i:12;--h:19px"></i><i style="--i:13;--h:12px"></i><i style="--i:14;--h:25px"></i><i style="--i:15;--h:15px"></i><i style="--i:16;--h:7px"></i><i style="--i:17;--h:18px"></i><i style="--i:18;--h:11px"></i><i style="--i:19;--h:23px"></i><i style="--i:20;--h:9px"></i><i style="--i:21;--h:16px"></i></div></div>
+    </div>
+    <div class="radio-progress"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Position de lecture" disabled><span id="duration">0:00</span></div>
+    <div class="radio-controls"><button id="prev-track" aria-label="Morceau précédent" disabled>◀◀</button><button id="play-track" aria-label="Lire" disabled>▶</button><button id="next-track" aria-label="Morceau suivant" disabled>▶▶</button><button id="repeat-track" aria-label="Répéter le morceau" aria-pressed="false" title="Répéter">↻</button></div>
+    </div><div class="radio-library"><div class="radio-settings"><label for="music-volume">MUSIQUE</label><input id="music-volume" type="range" min="0" max="100" value="25"><output id="music-value">25%</output></div>
+    <div class="radio-bottom"><span>PLAYLIST / SP4WN</span><span id="playlist-count">0 titre</span></div>
+    <ol id="radio-playlist" class="radio-playlist" aria-label="Playlist"></ol>
+    <p id="radio-status" class="radio-status" role="status">Aucun titre disponible pour le moment.</p></div>
+  </aside>
+  <audio id="music-player" preload="metadata"></audio>
+  <dialog id="preview"><button class="close" id="close">← Menu</button><p class="nav-label">APERÇU DE LA VUE</p><h2 id="preview-title"></h2><p id="preview-desc"></p><p class="note">Prototype de navigation — la vue complète reste à concevoir.</p></dialog>
+</main><script src="script.js"></script><script src="playlist.js"></script><script src="intro.js"></script><script src="radio.js"></script><script src="profile.js"></script><script src="skills.js"></script><script src="journey.js"></script></body></html>

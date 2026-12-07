@@ -1,0 +1,54 @@
+/* Skill Deck — la surface des boutons reste fixe ; seul leur habillage s’anime. */
+.skills-view[hidden]{display:none!important}
+.skills-view{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,70px);width:100%;max-width:1500px;margin:auto;position:relative;isolation:isolate;z-index:2;padding:4px 0 12px;min-width:0}
+.skills-background{position:absolute;inset:-25vh -10vw;z-index:-1;pointer-events:none;background:radial-gradient(circle,#080808 1.5px,transparent 2.1px) 0 0/8px 8px,linear-gradient(115deg,#c40010,#ed0017);clip-path:polygon(0 0,38% 0,23% 100%,0 100%)}
+.skills-deck{min-width:0;display:grid;gap:clamp(10px,2vh,20px)}
+.skills-title{position:relative;margin:0 0 3px;width:min(87%,490px);height:clamp(64px,11vh,112px);display:grid;place-items:center;transform:rotate(-3deg);isolation:isolate}
+.skills-title:before{content:'';position:absolute;inset:0;background:#f5f5f0;clip-path:polygon(2% 5%,100% 0,96% 95%,0 100%);z-index:-1}
+.skills-title>img:first-child{width:93%;height:90%;object-fit:contain;filter:invert(1)}
+.skills-title-accent{position:absolute;right:-11%;top:-22%;width:21%;filter:drop-shadow(2px 2px #fff);animation:skills-accent 5s ease-in-out infinite;pointer-events:none}
+.skills-groups{display:grid;gap:clamp(6px,1.1vh,12px)}
+.skills-group{min-width:0;display:grid;grid-template-columns:minmax(99px, .34fr) minmax(0,1fr);gap:clamp(7px,1vw,16px);align-items:center;padding:clamp(5px,.8vh,9px) clamp(6px,1vw,14px);background:#0b0b0b;border:1px solid #f5f5f0;box-shadow:-5px 4px #090909}
+.skills-group h2{margin:0;color:#f5f5f0;font-size:clamp(12px,1.24vw,19px);font-weight:950;font-style:italic;line-height:1.05;border-left:3px solid #e60012;padding-left:9px;overflow-wrap:normal}
+.skill-cards{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:clamp(4px,.7vw,10px);min-width:0}
+.skill-card{height:clamp(65px,11vh,112px);padding:0;border:0;background:none;min-width:0;position:relative;isolation:isolate;text-align:center}
+.skill-card-art{display:grid;grid-template-rows:minmax(0,1fr) auto;position:absolute;inset:0;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);background:#f5f5f0;padding:2px;transition:transform .19s cubic-bezier(.2,.8,.2,1),background .19s;pointer-events:none}
+.skill-card-image{position:relative;display:grid;place-items:center;min-height:0;background:radial-gradient(circle,#ffffff18 1px,transparent 1.4px) 0 0/6px 6px,linear-gradient(145deg,#272727,#101010);clip-path:polygon(5% 0,100% 0,96% 100%,0 100%);padding:7px 12px 4px}
+.skill-card-image img{display:block;width:100%;height:100%;max-height:58px;object-fit:contain;min-height:0;filter:drop-shadow(1px 2px 2px #0005)}
+.skill-card-label{display:block;background:#f5f5f0;color:#080808;font-weight:900;font-size:clamp(10px,1vw,14px);line-height:1.15;padding:5px 3px 4px;overflow-wrap:anywhere;clip-path:polygon(3% 0,100% 0,97% 100%,0 100%)}
+.skill-card:hover .skill-card-art,.skill-card:focus-visible .skill-card-art{transform:translateY(-2px);background:#ff293d}
+.skill-card[aria-pressed=true] .skill-card-art{background:#ff2535;transform:translateY(-2px);padding:4px}
+.skill-card[aria-pressed=true] .skill-card-image{background:radial-gradient(circle,#080808 1.25px,transparent 1.65px) 0 0/6px 6px,linear-gradient(135deg,#d60012,#8f0010)}
+.skill-card[aria-pressed=true] .skill-card-label{color:#e60012}
+.skill-card:focus-visible{outline:2px dashed #fff;outline-offset:3px}
+.skills-detail{min-width:0;position:relative;background:#111;border:2px solid #f5f5f0;padding:clamp(12px,1.6vw,24px);box-shadow:7px 7px #e60012;display:grid;gap:clamp(8px,1.4vh,15px)}
+.skills-stars{position:absolute;right:-14px;top:-42px;width:clamp(65px,9vw,140px);max-height:180px;object-fit:contain;transform:rotate(-8deg);z-index:2;pointer-events:none;animation:skills-accent 7s ease-in-out infinite}
+.skill-detail-head{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:clamp(10px,1vw,13px);font-weight:900;letter-spacing:.07em;padding-right:25px}
+#skill-category{background:#f5f5f0;color:#080808;padding:6px 13px;clip-path:polygon(3% 0,100% 0,97% 100%,0 100%);font-style:italic}#skill-count{color:#ff4354;white-space:nowrap}
+.skill-showcase{height:clamp(105px,24vh,255px);position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(circle,#080808 1.4px,transparent 1.85px) 0 0/7px 7px,linear-gradient(120deg,#f0001a,#9f000e);clip-path:polygon(2% 0,100% 0,98% 100%,0 100%)}
+.skill-starburst{position:absolute;inset:-45%;background:repeating-conic-gradient(from 6deg,#080808 0deg 5deg,transparent 5deg 30deg);opacity:.63;z-index:-1;animation:skills-spin 60s linear infinite;mask-image:radial-gradient(circle,transparent 0 20%,#000 38%)}
+.skill-logo-plate{width:min(69%,300px);height:75%;background:#090909;border:3px solid #f5f5f0;transform:rotate(-4deg);display:grid;place-items:center;padding:clamp(10px,2vh,22px);box-shadow:8px 8px #080808aa}
+.skill-logo-plate img{width:100%;height:100%;object-fit:contain;min-height:0;min-width:0;display:block}
+.skill-copy{min-width:0}.skill-copy h2{font-size:clamp(25px,3.8vw,52px);font-weight:950;line-height:1;margin:0 0 7px;letter-spacing:-.03em}.skill-copy p{font-size:clamp(13px,1.15vw,16px);line-height:1.45;color:#e5e5e5;margin:0 0 10px}.skill-copy h3{margin:0 0 6px;width:fit-content;padding:4px 12px;background:#e60012;font-size:clamp(12px,1.1vw,15px);font-style:italic;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
+.skill-tags{display:flex;flex-wrap:wrap;gap:5px}.skill-tags span{font-size:11px;font-weight:800;border:1px solid #888;padding:3px 7px;transform:skewX(-5deg)}
+.skills-enter .skills-deck,.skills-enter .skills-detail{animation:skills-enter .55s cubic-bezier(.12,.85,.25,1) backwards}.skills-enter .skills-detail{animation-delay:.11s}.skills-enter .skill-card-art{animation:skills-deal .4s cubic-bezier(.12,.85,.25,1) backwards}.skills-enter .skills-group:nth-child(2) .skill-card-art{animation-delay:.08s}.skills-enter .skills-group:nth-child(3) .skill-card-art{animation-delay:.16s}.skills-enter .skills-group:nth-child(4) .skill-card-art{animation-delay:.24s}.skill-change{animation:skills-change .28s ease-out backwards}
+@keyframes skills-enter{from{opacity:0;translate:-18px 15px;clip-path:inset(0 100% 0 0)}to{opacity:1;translate:0 0;clip-path:inset(-50px)}}
+@keyframes skills-deal{from{opacity:0;translate:0 15px;rotate:-7deg}to{opacity:1;translate:0 0;rotate:0deg}}
+@keyframes skills-change{from{opacity:0;translate:12px 0}to{opacity:1;translate:0 0}}
+@keyframes skills-spin{to{rotate:360deg}}@keyframes skills-accent{50%{translate:0 -4px;rotate:4deg}}
+@media(min-width:851px) and (max-height:720px){.skills-view{gap:3vw;padding-block:0 8px}.skills-deck{gap:9px}.skills-title{height:clamp(52px,10vh,70px)}.skills-group{padding-block:5px}.skill-card{height:clamp(58px,10vh,80px)}.skill-card-image{padding:4px 10px 2px}.skill-card-label{padding-block:3px}.skills-detail{padding:12px;gap:7px}.skill-showcase{height:clamp(100px,21vh,160px)}.skill-copy h2{font-size:33px}.skill-copy p{font-size:13px;margin-bottom:7px}.skills-stars{max-height:105px;top:-25px;right:-8px}}
+@media(min-width:851px) and (max-width:1100px){.skills-group{grid-template-columns:minmax(78px,.3fr) minmax(0,1fr);gap:5px;padding-inline:5px}.skills-group h2{font-size:11px;padding-left:5px}.skill-card-image{padding-inline:7px}.skill-card-label{font-size:10px}}
+@media(max-width:850px){.skills-view{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:12px;padding-bottom:24px;max-width:640px}.skills-background{inset:-15vh -20vw 0;clip-path:polygon(0 0,100% 0,58% 47%,0 60%)}.skills-title{height:80px;width:min(86%,390px)}.skills-group{grid-template-columns:1fr;gap:8px;padding:8px 10px}.skills-group h2{font-size:14px}.skill-card{height:85px}.skill-card-label{font-size:12px}.skill-card-image{padding:5px 12px}.skills-detail{padding:15px;gap:12px}.skill-showcase{height:175px}.skill-copy h2{font-size:34px}.skill-copy p{font-size:14px}.skills-stars{right:0;top:-28px;max-height:100px}.skills-title-accent{max-width:75px}}
+@media(max-width:420px){.skills-title{height:60px}.skill-card{height:72px}.skill-card-image{padding:4px 8px}.skill-card-label{font-size:10px}.skill-showcase{height:145px}.skill-copy h2{font-size:28px}.skill-detail-head{padding-right:10px}.skills-stars{width:60px;top:-22px}.skills-group{padding:7px}}
+@media(prefers-reduced-motion:reduce){.skills-view *{animation:none!important;transition:none!important}}
+/* Les logos conservent leurs proportions même dans un panneau très bas. */
+.skill-logo-plate{position:absolute;left:50%;top:50%;translate:-50% -50%;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:72%;max-height:calc(100% - 24px)}
+.skill-card[data-skill="github"] img,.skill-showcase[data-skill="github"] img{filter:invert(1)}
+.skill-card[data-skill="laravel"][aria-pressed=true] .skill-card-image{background:radial-gradient(circle,#fff2 1px,transparent 1.4px) 0 0/6px 6px,#181818}
+.skill-card[data-skill="html"] .skill-card-image,.skill-card[data-skill="css"] .skill-card-image{background:radial-gradient(circle,#fff2 1px,transparent 1.4px) 0 0/6px 6px,#8c8c8c}
+.skills-group h2{font-size:clamp(11px,1.08vw,16px)}
+.skills-stars{width:clamp(55px,6.6vw,95px);top:-48px;right:-16px;max-height:125px}
+.skill-detail-head{padding-right:40px}
+@media(min-width:851px) and (max-width:1100px){.skills-group h2{font-size:10px}}
+@media(max-width:850px){.skills-group h2{font-size:14px}.skills-stars{top:-30px;right:-8px;width:65px}.skill-detail-head{padding-right:25px}}
+.skills-title>img:first-child{position:absolute;inset:5% 3.5%;width:93%;height:90%;min-height:0;min-width:0}

@@ -1,0 +1,81 @@
+/* Adaptation à la fenêtre réelle (largeur ET hauteur), sans changer la DA.
+   Les dimensions en svh suivent la hauteur disponible, pas les pouces de l'écran. */
+.screen { grid-template-columns:minmax(0,1.04fr) minmax(0,.86fr); }
+.screen > header,.screen > footer {min-width:0;}
+.cv {flex-shrink:0;white-space:nowrap;}
+@media (min-width:851px) {
+  .screen { --character-height:min(128svh,100vw); }
+  .identity h1 { width:min(30vw,430px,46svh); }
+  .character { top:max(var(--character-y,30%), calc(100% - 85svh)); }
+  .screen > footer {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;}
+  footer .radio-mini {grid-column:2;justify-self:center;}
+  footer .cv {grid-column:3;justify-self:end;}
+  footer .keyboard,footer #profile-back {grid-column:1;justify-self:start;}
+  .keyboard {font-size:clamp(10px,.85vw,12px);}
+  .nav {translate:none!important;}
+  .radio-panel {position:absolute;}
+  .screen.radio-docked > footer {padding-top:var(--dock-reserve,0px);}
+  .screen.radio-docked .nav {gap:5px;padding-block:6px;}
+  .screen.radio-docked .menu-item {height:clamp(37px,6svh,65px);}
+  .screen.radio-docked .hint {margin-top:5px;height:36px;min-height:36px;font-size:12px;}
+  .screen.radio-docked .nav-label {margin-bottom:3px;}
+}
+@media (min-width:851px) and (max-height:850px) {
+  .screen {padding-block:clamp(10px,2svh,20px);gap:8px;}
+  .brand {height:clamp(48px,8svh,68px);width:clamp(85px,14svh,118px);}
+  .nav {gap:clamp(4px,.75svh,7px);padding-block:7px;}
+  .menu-item {height:clamp(40px,7.3svh,70px);}
+  .nav-label {font-size:11px;padding:4px 12px;margin-bottom:4px;}
+  .hint {height:38px;min-height:38px;font-size:13px;margin-top:7px;}
+  .identity .role {font-size:clamp(11px,1.7svh,16px);padding:4px 12px;}
+  .identity .study {font-size:clamp(10px,1.45svh,12px);padding:4px 10px;}
+  .fall {width:clamp(45px,8svh,65px);height:auto;bottom:10%;}
+  body.profile-active .screen {padding-block:clamp(10px,1.7svh,18px);gap:8px;}
+  .profile-view {gap:clamp(25px,4vw,70px);padding-block:6px 12px;}
+  .profile-photo {width:min(88%,38svh,355px);}
+  .profile-title {height:clamp(55px,10svh,83px);width:clamp(155px,26svh,245px);}
+  .profile-name {width:min(92%,44svh,350px);}
+  .profile-right {gap:clamp(12px,2svh,20px);}
+  .profile-heading {font-size:clamp(25px,4.2svh,36px);margin-bottom:8px;}
+  .profile-heading-red {font-size:clamp(22px,3.5svh,29px);}
+  .profile-bio p {font-size:clamp(14px,1.8svh,16px);line-height:1.5;margin:8px 0;}
+  .passion-tabs {margin-bottom:9px;}
+  .passion-tab {min-height:36px;padding:7px 3px;}
+  .passion-stage,.passion-art {min-height:130px;}
+  .passion-info {padding-block:10px;}
+}
+@media (min-width:851px) and (max-width:1120px) {
+  .profile-view {grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:3vw;}
+  .passion-tabs {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .passion-tab {font-size:11px;}
+  .screen > footer {column-gap:8px;}
+  .keyboard {line-height:2;}
+}
+@media (max-width:850px) {
+  .screen {grid-template-columns:minmax(0,1fr);}
+  .identity h1 {max-width:350px;}
+  .screen > footer {min-width:0;}
+  .fall {bottom:auto;top:265px;width:51px;height:auto;}
+  .profile-view {grid-template-columns:minmax(0,1fr);}
+  .profile-left,.profile-right {min-width:0;}
+  .passion-tabs {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .passion-tab {white-space:normal;overflow-wrap:anywhere;}
+  body.profile-active .screen > footer {position:relative;bottom:auto;}
+  .radio-panel {position:fixed;max-height:min(65dvh,calc(100dvh - var(--radio-bottom,18px) - 12px));}
+}
+@media (max-width:420px) {
+  .screen {padding-inline:6vw;}
+  .screen > header {font-size:10px;}
+  .identity .role {font-size:10px;}
+  .fall {top:250px;}
+  .radio-mini {max-width:100%;}
+  .passion-stage {grid-template-columns:minmax(0,1fr);}
+  .passion-art {height:125px;min-height:125px;clip-path:polygon(0 0,100% 0,100% 90%,0 100%);}
+  .passion-info {padding:10px 12px 15px;}
+}
+/* Les fenêtres très basses (barre d'adresse, zoom important) restent utilisables. */
+@media (max-height:450px) {
+  .intro-content {gap:5px;transform:none;}
+  .intro-logo {max-height:38dvh;}
+  #intro-start {min-height:40px;padding:8px 18px;margin-top:8px;}
+}

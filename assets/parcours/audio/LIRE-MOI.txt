@@ -1,0 +1,1 @@
+Effets fournis par le propriétaire, raccourcis pour les portes et le trajet de 3 secondes. Les volumes sont définis dans journey.js. Vérifier les droits de diffusion avant publication.
