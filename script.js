@@ -23,7 +23,7 @@ function jouerSon(type) {
 }
 
 // 02 — Sélection du menu (souris, clavier et tactile)
-const entries=[['À propos','Mon profil, mon parcours personnel et mes passions.'],['Compétences','Mes technologies et leur utilisation en développement.'],['Parcours','Mes formations et mes expériences professionnelles.'],['Projets','Mes créations, projets scolaires et personnels.'],['Veille','Ma veille technologique sur le Torque Vectoring.'],['Contact','Mes coordonnées, mes liens et mon CV.']];
+const entries=[['À propos','Mon profil, mon parcours personnel et mes passions.'],['Compétences','Mes technologies et leur utilisation en développement.'],['Parcours','Mes formations et mes expériences professionnelles.'],['Projets','Mes créations, projets scolaires et personnels.'],['Veille','Mes dossiers de veille technologique.'],['Contact','Mes coordonnées, mes liens et mon CV.']];
 const buttons=[...document.querySelectorAll('.menu-item')], hint=document.querySelector('#hint'), preview=document.querySelector('#preview');
 let selected=-1;
 let lastSelected=0;
@@ -54,6 +54,8 @@ function openView(i=selected) {
   if(i===0){ouvrirProfil();return;}
   if(i===1){ouvrirCompetences();return;}
   if(i===2){ouvrirParcours();return;}
+  if(i===3){ouvrirProjets();return;}
+  if(i===4){ouvrirVeille();return;}
   lastSelected=i;
   jouerSon('validation');
   document.querySelector('#preview-title').textContent=entries[i][0];

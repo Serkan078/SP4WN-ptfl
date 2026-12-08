@@ -1,0 +1,7 @@
+SP4WN TV V2 — Studio analogique
+
+Les trois chaînes sont définies dans projects.js. Les titres, descriptions, états et objectifs sont modifiables dans tvChannels.
+Le cadre crt-frame.webp a un écran transparent. Les images crt-channel-1/2/3.webp sont adaptées à la perspective et au contour de la vitre. Le fichier crt-mask.png sert aux effets de verre et de neige. Pour remplacer un visuel, conserver le même cadrage et les mêmes dimensions des fichiers crt-channel-*.webp. La version d'origine du visuel est affichée dans la fiche détaillée.
+La chaîne Montage utilise assets/profil/montage.webp (photo d'origine), sans nouvelle génération.
+Le fichier studio.svg contient le décor de studio. Tous les chemins sont relatifs.
+Le volume de la radio et les effets audio existants n'ont pas été modifiés. Le son de changement de chaîne utilise provisoirement le son de navigation du site.

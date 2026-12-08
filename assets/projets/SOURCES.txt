@@ -1,0 +1,5 @@
+Boîtier CRT : extraction et adaptation de notre concept graphique précédent (projets_tv_world_carrousel_créatif.png), écran retiré et fascia nettoyée.
+Montage : image exacte assets/profil/montage.webp, reprojetée dans le verre.
+Nightfall : visuel fourni précédemment. Godot : mire typographique originale, aucune capture inventée.
+Références : https://persona.atlus.com/p4g/sp/index.html?lang=fr ; https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transforms ; https://cssimagelab.com/effects/scanlines (technique de trame, code original).
+Aucun fichier externe chargé au runtime.

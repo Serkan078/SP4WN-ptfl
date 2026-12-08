@@ -14,17 +14,24 @@ function transitionProfil(ouvrir,vue="profil"){
     const competences=document.getElementById("skills-view");
     const modeSkills=ouvrir&&vue==="competences";
     const modeJourney=ouvrir&&vue==="parcours";
+    const modeProjects=ouvrir&&vue==="projets";
+    const modeWatch=ouvrir&&vue==="veille";
+    document.body.classList.toggle("watch-active",modeWatch);
+    document.getElementById("watch-view").hidden=!modeWatch;
+    if(modeWatch)demarrerGarage();else arreterGarage();
+    document.body.classList.toggle("projects-active",modeProjects);
+    document.getElementById("projects-view").hidden=!modeProjects;
     const journey=document.getElementById("journey-view");
     document.body.classList.toggle("journey-active",modeJourney);
     journey.hidden=!modeJourney;
     if(modeJourney)demarrerParcours();else arreterParcours();
     document.body.classList.toggle("skills-active",modeSkills);
-    profil.hidden=!ouvrir||modeSkills||modeJourney;competences.hidden=!modeSkills;retourProfil.hidden=!ouvrir;
+    profil.hidden=!ouvrir||modeSkills||modeJourney||modeProjects||modeWatch;competences.hidden=!modeSkills;retourProfil.hidden=!ouvrir;
     competences.classList.toggle("skills-enter",modeSkills);
-    document.title=ouvrir?(modeSkills?'SP4WN — Compétences':modeJourney?'SP4WN — Parcours':'SP4WN — Profil'):'SP4WN — Menu principal';
+    document.title=ouvrir?(modeSkills?'SP4WN — Compétences':modeJourney?'SP4WN — Parcours':modeProjects?'SP4WN — Projets':modeWatch?'SP4WN — Veille':'SP4WN — Profil'):'SP4WN — Menu principal';
     clearSelection();
     window.scrollTo(0,0);
-    if(ouvrir){if(!modeSkills&&!modeJourney)profil.classList.add('profile-enter');else profil.classList.remove('profile-enter');retourProfil.focus({preventScroll:true});}
+    if(ouvrir){if(!modeSkills&&!modeJourney&&!modeProjects&&!modeWatch)profil.classList.add('profile-enter');else profil.classList.remove('profile-enter');retourProfil.focus({preventScroll:true});}
     else{profil.classList.remove('profile-enter');if(inputMode==='keyboard'){select(lastSelected);buttons[lastSelected].focus({preventScroll:true});}else retourProfil.blur();}
     if(!panel.hidden)placeRadio();
     setTimeout(()=>{masqueProfil.hidden=true;profilEnTransition=false;document.body.classList.remove('profile-transition');},duree?440:0);

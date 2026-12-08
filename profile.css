@@ -39,3 +39,45 @@ body.profile-active .screen>header{grid-row:1}body.profile-active .screen>footer
 /* Cadrage spécifique : conserver la composition sur toutes les tailles d’écran. */
 .passion-stage[data-passion="0"] .passion-art img { object-position: 50% 24%; }
 .passion-stage[data-passion="1"] .passion-art img { object-position: 50% 81%; }
+
+/* Enrichissement décoratif du profil : motifs placés dans les zones vides, sans casser la lisibilité. */
+.profile-view{overflow:visible}
+.profile-ornaments{position:absolute;inset:0;pointer-events:none;z-index:0}
+.profile-ornament{position:absolute;display:block;opacity:.88;filter:drop-shadow(0 0 0 #080808) drop-shadow(2px 3px 0 rgba(8,8,8,.9));transform-origin:center center}
+.profile-left,.profile-right{position:relative;z-index:1}
+.profile-ornament-stars{right:-20px;top:14px;width:min(17vw,150px);opacity:.72;animation:profile-float-1 7.2s ease-in-out infinite}
+.profile-ornament-eclairs{left:-42px;bottom:36px;width:min(13vw,118px);opacity:.8;transform:rotate(-8deg);animation:profile-float-2 6.2s ease-in-out infinite}
+.profile-ornament-trame{right:8%;bottom:-6px;width:min(12vw,112px);opacity:.78;transform:rotate(6deg);animation:profile-float-3 6.8s ease-in-out infinite}
+.profile-ornament-asterisk{left:33%;top:34px;width:min(5.2vw,54px);opacity:.9;animation:profile-spin-soft 9s ease-in-out infinite}
+.profile-bio,.profile-interests{position:relative}
+.profile-bio::after{content:'';position:absolute;right:-16px;top:-8px;width:74px;height:74px;background:url('assets/motifs/cercle.webp') center/contain no-repeat;opacity:.55;pointer-events:none;transform:rotate(10deg)}
+.profile-interests::before{content:'';position:absolute;right:-26px;bottom:-18px;width:122px;height:122px;background:url('assets/motifs/etoile.webp') center/contain no-repeat;opacity:.18;pointer-events:none;filter:grayscale(1) brightness(1.8)}
+.profile-interests::after{content:'';position:absolute;left:-26px;top:44px;width:98px;height:98px;background:url('assets/motifs/constellation.webp') center/contain no-repeat;opacity:.62;pointer-events:none;transform:rotate(-7deg)}
+.profile-photo::before{content:'';position:absolute;left:-20px;bottom:-18px;width:88px;height:88px;background:url('assets/motifs/accent-trame.webp') center/contain no-repeat;opacity:.78;z-index:-1;transform:rotate(-8deg)}
+.profile-photo::after{content:'';position:absolute;right:-16px;bottom:12px;width:66px;height:66px;background:url('assets/motifs/eclairs.webp') center/contain no-repeat;opacity:.85;z-index:2;transform:rotate(8deg)}
+.passion-stage::before{content:'';position:absolute;right:11px;top:9px;width:58px;height:58px;background:url('assets/motifs/asterisque.webp') center/contain no-repeat;opacity:.22;pointer-events:none;z-index:2}
+.passion-stage::after{content:'';position:absolute;left:-14px;bottom:-14px;width:84px;height:84px;background:url('assets/motifs/cercle.webp') center/contain no-repeat;opacity:.28;pointer-events:none;z-index:0;transform:rotate(-7deg)}
+
+@keyframes profile-float-1{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(-6px,8px,0) rotate(4deg)}}
+@keyframes profile-float-2{0%,100%{transform:translate3d(0,0,0) rotate(-8deg)}50%{transform:translate3d(8px,-6px,0) rotate(-3deg)}}
+@keyframes profile-float-3{0%,100%{transform:translate3d(0,0,0) rotate(6deg)}50%{transform:translate3d(-5px,-7px,0) rotate(1deg)}}
+@keyframes profile-spin-soft{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(12deg) scale(1.06)}}
+
+@media(max-width:850px){
+  .profile-ornament-stars{right:-8px;top:58px;width:104px;opacity:.55}
+  .profile-ornament-eclairs{left:-22px;bottom:110px;width:82px;opacity:.58}
+  .profile-ornament-trame{right:-8px;bottom:64px;width:82px;opacity:.6}
+  .profile-ornament-asterisk{left:auto;right:26px;top:18px;width:42px}
+  .profile-bio::after{right:-6px;top:-18px;width:52px;height:52px;opacity:.38}
+  .profile-interests::before{right:-12px;bottom:-8px;width:84px;height:84px;opacity:.12}
+  .profile-interests::after{left:auto;right:12px;top:50px;width:72px;height:72px;opacity:.35}
+  .profile-photo::before{left:-10px;bottom:-12px;width:66px;height:66px;opacity:.65}
+  .profile-photo::after{right:-8px;bottom:8px;width:46px;height:46px;opacity:.72}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .profile-ornament,.profile-view::before,.profile-view::after,.profile-bio::after,.profile-interests::before,.profile-interests::after,.profile-photo::before,.profile-photo::after,.passion-stage::before,.passion-stage::after{animation:none!important}
+}
+
+/* Pas d’éclairs génériques : laisser respirer le portrait. */
+.profile-photo::after{display:none}

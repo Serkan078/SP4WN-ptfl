@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SP4WN — Menu principal</title><link rel="icon" type="image/png" href="assets/favicon.png"><link rel="shortcut icon" href="assets/favicon.ico"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="intro.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="profile.css"><link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="skills.css"><link rel="stylesheet" href="journey.css?v=3"></head><body class="intro-active">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SP4WN — Menu principal</title><link rel="icon" type="image/png" href="assets/favicon.png"><link rel="shortcut icon" href="assets/favicon.ico"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="intro.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="profile.css?v=2"><link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="skills.css"><link rel="stylesheet" href="journey.css?v=6"><link rel="stylesheet" href="projects.css?v=3"><link rel="stylesheet" href="watch.css?v=3"><link rel="stylesheet" href="responsive-fix.css?v=1"></head><body class="intro-active">
 <!-- Écran-titre animé, indépendant du menu principal. -->
 <section id="intro" aria-label="Écran-titre SP4WN">
   <div class="intro-city" aria-hidden="true"></div><div class="intro-red" aria-hidden="true"></div><div class="intro-shadow" aria-hidden="true"></div><div class="intro-streaks" aria-hidden="true"></div>
@@ -8,6 +8,10 @@
 </section>
 <button id="intro-skip" hidden>Passer · Échap</button>
 <main class="screen" id="screen" inert>
+  <div class="tv-studio" aria-hidden="true"></div>
+  <div class="watch-backdrop" aria-hidden="true"></div>
+  <div class="skills-background" aria-hidden="true"></div>
+  <div class="profile-bg" aria-hidden="true"></div>
   <!-- Fond graphique : aplats, ville et trame imprimée. -->
   <div class="city" aria-hidden="true"></div><div class="dots" aria-hidden="true"></div>
   <svg class="ink" viewBox="0 0 450 250" aria-hidden="true"><path fill="#080808" d="M0 0H450L340 22 397 42 295 55 320 92 230 71 195 140 175 95 92 200 98 105 0 170Z"/><g fill="#080808"><circle cx="322" cy="112" r="11"/><ellipse cx="250" cy="167" rx="8" ry="19" transform="rotate(40 250 167)"/><circle cx="126" cy="213" r="7"/><path d="M358 81l40 23-45-7Z"/></g></svg>
@@ -23,7 +27,8 @@
   <button type="button" class="fall" id="stickman" aria-label="Petit personnage"><img src="assets/chute.webp" alt=""></button><img class="exclaim" src="assets/exclamations-rouges.webp" alt="" aria-hidden="true">
   <!-- Vue Profil : même lecteur audio, aucune nouvelle page HTML à charger. -->
   <section id="profile-view" class="profile-view" aria-labelledby="profile-title" hidden>
-    <div class="profile-bg" aria-hidden="true"></div>
+    
+    <div class="profile-ornaments" aria-hidden="true"><img class="profile-ornament profile-ornament-stars" src="assets/motifs/chaine-etoiles.webp" alt=""><img class="profile-ornament profile-ornament-trame" src="assets/motifs/accent-trame.webp" alt=""><img class="profile-ornament profile-ornament-asterisk" src="assets/motifs/asterisque.webp" alt=""></div>
     <div class="profile-left">
       <h1 id="profile-title" class="profile-title"><img src="assets/menu-0.svg" alt="Profil"></h1>
       <div class="profile-photo"><img src="assets/profil/portrait.png" alt="Portrait de Serkan Coban en noir et blanc, sur un fond étoilé"><img class="profile-star" src="assets/motifs/etoile.webp" alt=""></div>
@@ -50,7 +55,7 @@
   </section>
   <!-- Compétences : inventaire interactif, une fiche par technologie. -->
   <section id="skills-view" class="skills-view" aria-labelledby="skills-title" hidden>
-    <div class="skills-background" aria-hidden="true"></div>
+    
     <div class="skills-deck">
       <h1 id="skills-title" class="skills-title"><img src="assets/menu-1.svg" alt="Compétences"><img class="skills-title-accent" src="assets/motifs/accent-trame.webp" alt=""></h1>
       <div class="skills-groups" aria-label="Technologies">
@@ -92,6 +97,59 @@
       <article id="journey-detail" class="journey-detail" aria-labelledby="journey-name" aria-busy="true"><div class="journey-card-top"><span id="journey-date">2022 — 2025</span><span id="journey-type">FORMATION</span></div><div class="journey-school"><div><h2 id="journey-name">Bac Pro SN RISC</h2><p id="journey-place">Lycée Louis Armand</p></div><img id="journey-logo" src="assets/parcours/louis-armand.webp" alt="Logo du lycée Louis Armand"></div><p id="journey-description"></p><div id="journey-experience" class="journey-experience"><div class="journey-exp-head"><img id="journey-company-logo" src="assets/parcours/compucity-complet.svg" alt=""><div><h3 id="journey-company"></h3><p id="journey-period"></p></div></div><ul id="journey-missions"></ul></div><div id="journey-tags" class="journey-tags"></div></article>
     </div>
   </section>
+  <!-- SP4WN TV — le studio et les téléviseurs sont des calques indépendants. -->
+  <section id="projects-view" class="projects-view" aria-labelledby="projects-title" hidden>
+    <div class="tv-studio-star" aria-hidden="true"></div>
+    <div class="tv-header"><h1 id="projects-title"><img src="assets/menu-3.svg" alt="Projets"></h1><div class="tv-brand">SP4WN<span>TV</span><small>MON UNIVERS / MES CRÉATIONS</small></div></div>
+    <div class="tv-layout">
+      <div class="tv-hero">
+        <div class="tv-platform" aria-hidden="true"></div>
+        <button id="tv-screen" class="tv-main" type="button" aria-label="Découvrir le projet sélectionné">
+          <img id="tv-picture" class="tv-picture" src="assets/projets/crt-channel-1.webp" alt="Présentation provisoire du jeu Godot">
+          <div class="tv-glass" aria-hidden="true"></div><div class="tv-noise" aria-hidden="true"></div>
+          <img class="tv-frame" src="assets/projets/crt-frame.webp" alt="">
+          <span class="tv-osd"><i></i><span id="tv-number">CH. 01</span></span><span class="tv-fascia"><b>SP4WN</b><span>COLOR / CRT</span></span>
+        </button>
+        <div class="tv-live"><span><i></i> À L’ÉCRAN</span><b id="tv-live-name">JEU VIDÉO 2D</b><span class="tv-live-arrow">↗</span></div>
+      </div>
+      <div class="tv-right">
+        <article class="tv-info" aria-live="polite" aria-atomic="true"><div class="tv-info-top"><span id="tv-kind"></span><span id="tv-state"></span></div><h2 id="tv-name"></h2><p id="tv-description"></p><div id="tv-tags" class="tv-tags"></div><button id="tv-detail-open" type="button" class="tv-action">Découvrir le projet <span>↗</span></button></article>
+        <div class="tv-selector" aria-label="Sélection des chaînes"><div class="tv-guide"><span>CHOISIR UNE CHAÎNE</span><b id="tv-guide-number">01 / 03</b></div><div class="tv-reel" id="tv-reel"><div class="tv-rail" aria-hidden="true"></div><div id="tv-track" class="tv-track"></div></div><div class="tv-controls"><button id="tv-up" type="button" aria-label="Chaîne précédente">◀</button><span>MOLETTE / FLÈCHES</span><button id="tv-down" type="button" aria-label="Chaîne suivante">▶</button></div></div>
+      </div>
+    </div>
+    <div class="tv-detail" id="tv-detail" hidden role="dialog" aria-modal="true" aria-labelledby="tv-detail-title"><div class="tv-detail-paper"><button id="tv-detail-close" type="button">✕ Fermer</button><div class="tv-detail-visual"><img id="tv-detail-img" alt=""></div><div class="tv-detail-copy"><div id="tv-detail-kicker"></div><h2 id="tv-detail-title"></h2><p id="tv-detail-text"></p><h3>Mon rôle & objectifs</h3><ul id="tv-detail-list"></ul></div></div></div>
+  </section>
+  <!-- SP4WN GARAGE : atelier illustré et dossiers de veille indépendants. -->
+  <section id="watch-view" class="watch-view" aria-labelledby="watch-title" hidden>
+    
+    <div class="watch-layout">
+      <img class="watch-workshop" src="assets/veille/garage-persona.png" alt="" aria-hidden="true">
+      <div class="watch-shade" aria-hidden="true"></div>
+    <div class="watch-top"><div class="watch-title-block"><h1 id="watch-title"><img src="assets/menu-4.svg" alt="Veille"></h1><span>TECHNOLOGIQUE</span></div><div class="watch-brand">SP4WN <em>GARAGE</em><small>RECHERCHE &amp; TECHNOLOGIE</small></div></div>
+      <div class="watch-menu" id="watch-menu" inert>
+        <div class="watch-menu-heading"><h2>DOSSIERS DE VEILLE</h2><span>01 — 03</span></div>
+        <button class="watch-dossier" data-watch="0" type="button"><span class="watch-dossier-art"><span class="watch-number">01</span><span class="watch-dossier-copy"><small>DOSSIER ACTIF</small><strong>TORQUE<br>VECTORING</strong><span>Informatique embarquée</span></span><svg viewBox="0 0 90 90" class="watch-dossier-icon" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M33 8Q45 0 57 8L65 20V70L57 82H33L25 70V20Z M25 24H65M25 67H65M45 24V67"/><rect x="12" y="17" width="10" height="18" rx="2"/><rect x="68" y="17" width="10" height="18" rx="2"/><rect x="12" y="58" width="10" height="18" rx="2"/><rect x="68" y="58" width="10" height="18" rx="2"/><circle cx="45" cy="67" r="8"/><path d="M25 67H3m0 0 6-5m-6 5 6 5M65 67h22m0 0-6-5m6 5-6 5"/></g></svg><span class="watch-arrow">▶</span></span></button>
+        <button class="watch-dossier pending" data-watch="1" type="button"><span class="watch-dossier-art"><span class="watch-number">02</span><span class="watch-dossier-copy"><small>À COMPLÉTER</small><strong>VEILLE N°02</strong><span>Sujet à définir</span></span><svg class="watch-dossier-icon" viewBox="0 0 90 90" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M19 11H57L73 27V80H19Z M57 11V27H73 M29 40H62M29 49H62M29 58H53"/><path d="M35 69h20" stroke-dasharray="3 4"/></g></svg><span class="watch-arrow">▶</span></span></button>
+        <button class="watch-dossier pending" data-watch="2" type="button"><span class="watch-dossier-art"><span class="watch-number">03</span><span class="watch-dossier-copy"><small>À COMPLÉTER</small><strong>VEILLE N°03</strong><span>Sujet à définir</span></span><svg class="watch-dossier-icon" viewBox="0 0 90 90" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="19" y="16" width="52" height="45" rx="3"/><path d="M19 61L8 76H82L71 61M39 29L30 38L39 47M51 29L60 38L51 47M48 27L42 49"/></g></svg><span class="watch-arrow">▶</span></span></button>
+        <div class="watch-guide">↑ ↓ Sélectionner <span>Entrée Ouvrir</span></div>
+      </div>
+      <div class="watch-shutter" aria-hidden="true"><div class="watch-shutter-label"><b>SP4WN</b><span>GARAGE</span></div></div>
+    </div>
+    <div class="watch-scene-footer"><span id="watch-scene-label" role="status">OUVERTURE DE L’ATELIER</span><button id="watch-skip" type="button">Passer l’intro »</button><button id="watch-replay" type="button" hidden>↻ Rejouer l’intro</button></div>
+    <dialog id="watch-detail" class="watch-detail" hidden aria-modal="true" aria-labelledby="watch-detail-title">
+      <div class="watch-paper"><div class="watch-paper-top"><span id="watch-detail-kicker">DOSSIER 01</span><button id="watch-detail-close" type="button">✕ Fermer</button></div><div class="watch-paper-body"><h2 id="watch-detail-title"></h2>
+        <div id="watch-torque">
+          <div class="watch-research-head"><div><p class="watch-question">Comment les algorithmes embarqués permettent-ils d’optimiser la trajectoire et la stabilité d’une voiture sportive grâce au torque vectoring ?</p><p>Cette veille explore le rôle de l’informatique embarquée dans la répartition du couple entre les roues et le comportement dynamique du véhicule.</p><div class="watch-tags"><span>C / C++</span><span>ECU</span><span>MATLAB / Simulink</span><span>AUTOSAR / CAN</span></div></div><img src="assets/veille/bmw-m4.webp" alt="Illustration d’une BMW M4 blanche sur une route de montagne"></div>
+          <div class="watch-research-tabs" role="group" aria-label="Rubriques du dossier"><button data-research="0" aria-pressed="true">Fonctionnement</button><button data-research="1" aria-pressed="false">Logiciel</button><button data-research="2" aria-pressed="false">Sources</button></div>
+          <div class="watch-research-panel" data-panel="0"><div><h3>Répartir le couple</h3><p>Le calculateur exploite notamment la vitesse des roues, l’angle du volant et le mouvement de lacet. Une différence de couple entre les roues gauche et droite produit un moment de lacet qui aide à ajuster le comportement en virage. Certains systèmes agissent par freinage sélectif, d’autres par différentiel actif ou moteurs électriques indépendants.</p></div></div>
+          <div class="watch-research-panel" data-panel="1" hidden><div><h3>Implémentation logicielle</h3><p>Le logiciel embarqué compare le comportement mesuré au comportement souhaité, puis calcule les corrections en tenant compte des limites d’adhérence et des actionneurs. Les approches varient selon le système de transmission.</p></div><div><h3>Du modèle au calculateur</h3><p>Les algorithmes temps réel peuvent être implémentés en C ou C++. MATLAB/Simulink permet de modéliser et tester des stratégies. AUTOSAR et les réseaux embarqués interviennent dans l’architecture et les échanges entre calculateurs.</p></div></div>
+          <div class="watch-research-panel watch-sources" data-panel="2" hidden><div><h3>Sources techniques</h3><a href="https://www.porsche.com/stories/innovation/porsche-explained-torque-vectoring/" target="_blank" rel="noopener noreferrer">Porsche — fonctionnement du torque vectoring ↗</a><a href="https://www.mdpi.com/2075-1702/12/3/160" target="_blank" rel="noopener noreferrer">Machines (2024) — revue des stratégies de contrôle ↗</a><a href="https://www.mazdausa.com/resource-center/torque-vectoring" target="_blank" rel="noopener noreferrer">Mazda — systèmes de répartition du couple ↗</a></div><div><h3>Informatique embarquée</h3><a href="https://global.honda/en/tech/Agile_Handling_Assist/" target="_blank" rel="noopener noreferrer">Honda — Agile Handling Assist ↗</a><a href="https://www.mathworks.com/solutions/embedded-code-generation/production-code-automotive-ecu.html" target="_blank" rel="noopener noreferrer">MathWorks — code pour calculateurs ↗</a><a href="https://www.autosar.org/standards/classic-platform/" target="_blank" rel="noopener noreferrer">AUTOSAR — Classic Platform ↗</a><a href="https://www.autojournal.fr/audi/rs3/audi-rs3-comment-fonctionne-son-systeme-quattro-pour-le-drift-283229.html#item=1" target="_blank" rel="noopener noreferrer">L’Auto-Journal — Audi RS3 / Torque Splitter ↗</a></div></div>
+          <a class="watch-download" href="assets/veille/veille-torque-vectoring.docx" download>Lire ma veille complète (.docx) ↓</a>
+        </div>
+        <div id="watch-pending" hidden><div class="watch-pending-mark" aria-hidden="true">✳</div><h3>Dossier en préparation</h3><p>Le sujet de cette veille n’a pas encore été défini. Cet espace accueillera la problématique, les recherches, les articles et les sources.</p></div>
+      </div></div>
+    </dialog>
+  </section>
   <div id="profile-wipe" aria-hidden="true" hidden><i></i><i></i><i></i></div>
   <footer><button id="profile-back" type="button" hidden><span>◀</span> Retour au menu <kbd>Échap</kbd></button><span class="keyboard"><b>↑ ↓</b> Sélectionner &nbsp; <b>Entrée</b> Ouvrir</span><div class="radio-mini" aria-label="Commandes rapides de la radio"><button id="radio" class="radio" aria-expanded="false" aria-controls="radio-panel"><span class="radio-mini-brand">♫ SP4WN RADIO</span><span id="mini-title">Aucun morceau</span><span id="radio-indicator">＋</span></button><button id="mini-prev" aria-label="Morceau précédent" disabled>◀◀</button><button id="mini-play" aria-label="Lire" disabled>▶</button><button id="mini-next" aria-label="Morceau suivant" disabled>▶▶</button></div><a class="cv" href="CV.pdf" download><span class="cv-label">Télécharger le CV <span class="cv-arrow" aria-hidden="true">↓</span></span></a></footer>
   <!-- SP4WN RADIO : le lecteur reste unique, même lorsque son panneau est fermé. -->
@@ -110,4 +168,4 @@
   </aside>
   <audio id="music-player" preload="metadata"></audio>
   <dialog id="preview"><button class="close" id="close">← Menu</button><p class="nav-label">APERÇU DE LA VUE</p><h2 id="preview-title"></h2><p id="preview-desc"></p><p class="note">Prototype de navigation — la vue complète reste à concevoir.</p></dialog>
-</main><script src="script.js"></script><script src="playlist.js"></script><script src="intro.js"></script><script src="radio.js"></script><script src="profile.js"></script><script src="skills.js"></script><script src="journey.js?v=3"></script></body></html>
+</main><script src="script.js?v=garage1"></script><script src="playlist.js"></script><script src="intro.js"></script><script src="radio.js"></script><script src="profile.js?v=garage1"></script><script src="skills.js"></script><script src="journey.js?v=6"></script><script src="projects.js?v=4"></script><script src="watch.js?v=3"></script></body></html>
