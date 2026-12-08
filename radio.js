@@ -92,7 +92,7 @@
   ['timeupdate','loadedmetadata','durationchange'].forEach(e=>player.addEventListener(e,updateTime));
   function playing(){
     const active=!player.paused&&!player.ended; panel.classList.toggle('is-playing',active);
-    radio.classList.toggle('is-playing',active); play.textContent=active?'Ⅱ':'▶';play.setAttribute('aria-label',active?'Pause':'Lire'); miniPlay.textContent=active?'Ⅱ':'▶';miniPlay.setAttribute('aria-label',active?'Pause':'Lire');
+    radio.classList.toggle('is-playing',active); play.setAttribute('aria-label',active?'Pause':'Lire'); miniPlay.setAttribute('aria-label',active?'Pause':'Lire');
   }
   ['play','pause','ended','emptied'].forEach(e=>player.addEventListener(e,playing));
   player.addEventListener('ended',()=>{if(tracks.length&&!player.loop)load(current+1,true);});

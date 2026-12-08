@@ -61,3 +61,9 @@ body:has(.watch-detail[open]){overflow:hidden}
 }
 @media(max-width:380px){.watch-dossier-icon{width:30px}.watch-dossier-art{gap:7px;padding-inline:12px}.watch-dossier-copy strong{font-size:20px}.watch-number{font-size:36px}.watch-menu-heading h2{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.watch-detail,.watch-paper{animation:none!important;transition:none!important}}
+
+/* Icônes vectorielles : aucun remplacement par les emojis du système. */
+.sp4wn-icon{display:inline-block;width:.92em;height:.92em;vertical-align:-.08em;flex-shrink:0;pointer-events:none;overflow:visible}
+.sp4wn-icon-double{width:1.55em}
+.sp4wn-pause-icon,button[aria-label="Pause"] .sp4wn-play-icon{display:none}
+button[aria-label="Pause"] .sp4wn-pause-icon{display:inline-block}
