@@ -8,12 +8,13 @@ const tvTrack=document.getElementById('tv-track'),tvReel=document.getElementById
 let tvCenter=0,tvSelected=0,tvSliding=false,tvPreviousFocus=null;
 // Son d’allumage : seulement le premier effet du fichier fourni, sans extinction.
 // Utilise le même canal d’effets que le menu, indépendamment de la radio.
-sons.television=new Audio();
-sons.television.preload='none';sons.television.src='assets/audio/tv-power-on.mp3';sons.television.volume=.25;
+sons.television=new Audio('assets/audio/tv-power-on.mp3');
+sons.television.preload='auto';sons.television.volume=.25;
 const tvMod=i=>(i%tvChannels.length+tvChannels.length)%tvChannels.length;
 const tvNumber=i=>String(i+1).padStart(2,'0');
 const tvArt=i=>`assets/projets/crt-channel-${i+1}.webp`;
-// Les visuels du sélecteur sont chargés à l’ouverture de la vue.
+// Précharge uniquement les petits visuels du sélecteur, pas de bibliothèque externe.
+for(let i=0;i<tvChannels.length;i++){const image=new Image();image.src=tvArt(i);}
 function tvRenderReel(){
  tvTrack.replaceChildren();
  // Les deux postes hors champ servent de réserve pour une boucle sans coupure.
@@ -21,7 +22,7 @@ function tvRenderReel(){
   const index=tvMod(tvCenter+position),channel=tvChannels[index],b=document.createElement('button');
   b.type='button';b.className='tv-channel';b.dataset.channel=index;b.dataset.position=position;b.style.setProperty('--position',position);b.setAttribute('aria-label',`Chaîne ${index+1} : ${channel.name}`);b.setAttribute('aria-pressed',String(index===tvSelected));
   if(Math.abs(position)>1){b.tabIndex=-1;b.setAttribute('aria-hidden','true');}
-  b.innerHTML=`<span class="tv-mini"><img loading="lazy" decoding="async" src="${tvArt(index)}" alt=""><img loading="lazy" decoding="async" class="tv-mini-frame" src="assets/projets/crt-frame.webp" alt=""><span class="tv-mini-label"><b>0${index+1}</b><span>${channel.short}</span></span></span>`;
+  b.innerHTML=`<span class="tv-mini"><img src="${tvArt(index)}" alt=""><img class="tv-mini-frame" src="assets/projets/crt-frame.webp" alt=""><span class="tv-mini-label"><b>0${index+1}</b><span>${channel.short}</span></span></span>`;
   b.addEventListener('click',()=>{if(!tvSliding)tvGoTo(index);});tvTrack.append(b);
  }
 }
@@ -77,7 +78,6 @@ tvScreen.onclick=tvOpenDetail;document.getElementById('tv-detail-open').onclick=
 document.addEventListener('keydown',e=>{if(!document.body.classList.contains('projects-active'))return;if(!tvDetail.hidden){if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();tvCloseDetail();}else if(e.key==='Tab'){e.preventDefault();document.getElementById('tv-detail-close').focus();}return;}if(!panel.hidden||e.target.closest?.('.radio-mini,.cv,.radio-panel'))return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();const d=['ArrowDown','ArrowRight'].includes(e.key)?1:-1;tvScroll(d);}},{capture:true});
 function ouvrirProjets(){
  if(profilEnTransition)return;
- if(sons.television.preload==='none'){sons.television.preload='auto';sons.television.load();}
  lastSelected=3;jouerSon('validation');transitionProfil(true,'projets');
  // Allumage à l’arrivée sur la page, après la transition du menu.
  setTimeout(()=>{
