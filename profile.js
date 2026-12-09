@@ -6,6 +6,13 @@ let profilEnTransition=false;
 function transitionProfil(ouvrir,vue="profil"){
   if(profilEnTransition)return;
   profilEnTransition=true;
+  // Pendant le balayage, préparer les visuels de la vue choisie uniquement.
+  if(ouvrir){
+    const viewId={profil:'profile',competences:'skills',parcours:'journey',projets:'projects',veille:'watch',contact:'contact'}[vue];
+    document.querySelectorAll(`#${viewId}-view img[loading="lazy"]`).forEach(img=>{
+      if(!img.closest('#watch-detail,#tv-detail'))img.loading='eager';
+    });
+  }
   document.body.classList.add('profile-transition');
   const duree=reducedMotion.matches?0:340;
   if(duree)masqueProfil.hidden=false;
