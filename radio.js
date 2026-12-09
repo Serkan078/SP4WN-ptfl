@@ -43,6 +43,8 @@
   // Lancer au chargement si autorisé. Sinon, réessayer au premier geste réel.
   async function start(){
     const attempt=++playAttempt;
+    player.preload='metadata';
+    if(!player.getAttribute('src')&&tracks[current])player.src=tracks[current].src;
     try {
       await player.play();
       if(attempt!==playAttempt)return;
@@ -74,7 +76,9 @@
   function load(i,autoplay=false){
     if(!tracks.length)return;
     current=(i+tracks.length)%tracks.length;
-    const t=tracks[current]; player.src=t.src; player.load();
+    const t=tracks[current];
+    // Sur l’écran-titre, ne télécharger aucun morceau avant le geste d’entrée.
+    if(!(startupPending&&!autoplay&&document.body.classList.contains('intro-active'))){player.src=t.src;player.load();}
     $('track-title').textContent=t.title; $('mini-title').textContent=t.title; $('track-detail').textContent=t.artist||'Fichier local';
     seek.value=0; seek.disabled=true; $('elapsed').textContent=$('duration').textContent='0:00'; render();
     if(autoplay) start();
