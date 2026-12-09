@@ -56,6 +56,7 @@ function openView(i=selected) {
   if(i===2){ouvrirParcours();return;}
   if(i===3){ouvrirProjets();return;}
   if(i===4){ouvrirVeille();return;}
+  if(i===5){lastSelected=5;jouerSon("validation");transitionProfil(true,"contact");return;}
   lastSelected=i;
   jouerSon('validation');
   document.querySelector('#preview-title').textContent=entries[i][0];
