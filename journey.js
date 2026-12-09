@@ -8,10 +8,15 @@ const journeyStops=[
 const journeyScene=document.querySelector('#journey-scene'), journeyDetail=document.querySelector('#journey-detail'), journeyButtons=[...document.querySelectorAll('.journey-stop')], journeyTrain=document.querySelector('#journey-train'), journeyPrev=document.querySelector('#journey-prev'), journeyNext=document.querySelector('#journey-next'), journeySkip=document.querySelector('#journey-skip');
 let journeyIndex=0,journeyTarget=0,journeyPhase='idle',journeyTimer=null,journeyGeneration=0;
 // Sons du métro : les fichiers ont été adaptés à la durée des mouvements.
-const journeySounds=Object.fromEntries(Object.entries({roulement:'roulement.mp3',ouverture:'ouverture.mp3',fermeture:'fermeture.mp3'}).map(([type,file])=>{const sound=new Audio('assets/parcours/audio/'+file);sound.preload='auto';sound.volume=type==='roulement'?.14:.22;return [type,sound];}));
+const journeySounds=Object.fromEntries(Object.entries({roulement:'roulement.mp3',ouverture:'ouverture.mp3',fermeture:'fermeture.mp3'}).map(([type,file])=>{const sound=new Audio();sound.preload='none';sound.src='assets/parcours/audio/'+file;sound.volume=type==='roulement'?.14:.22;return [type,sound];}));
 let journeyAudio=null;
 // Précharge les décors : aucune image ne doit être décodée au milieu du trajet.
-const journeyScenery=[0,1,2].map(i=>{const img=new Image();img.src='assets/parcours/station-'+i+'.svg';return img;});
+let journeyScenery;
+function prepareJourney(){
+ if(journeyScenery)return;
+ Object.values(journeySounds).forEach(sound=>{sound.preload='auto';sound.load();});
+ journeyScenery=[0,1,2].map(i=>{const img=new Image();img.src='assets/parcours/station-'+i+'.svg';return img;});
+}
 const journeyView=document.querySelector('#journey-view');
 const journeyBuilding=document.querySelector('#journey-building');
 const journeyDeparture=document.querySelector('#journey-departure');
@@ -76,6 +81,7 @@ function travelJourney(target,first=false){
   if(first)move();else journeyTimer=setTimeout(move,1060);
 }
 function demarrerParcours(){
+  prepareJourney();
   journeyIndex=0;journeyVisualPhase('boarding');
   journeyDetail.classList.remove('arrived');journeyDetail.setAttribute('aria-busy','true');
   journeyBuilding.src=journeyScenery[0].src;renderJourney(0);travelJourney(0,true);
@@ -85,6 +91,6 @@ function arreterParcours(){
   journeyDetail.classList.remove('arrived');journeyDetail.setAttribute('aria-busy','true');
   journeyScene.classList.remove('travelling','doors-open','first-trip');
 }
-function ouvrirParcours(){lastSelected=2;jouerSon('validation');transitionProfil(true,'parcours');}
+function ouvrirParcours(){prepareJourney();lastSelected=2;jouerSon('validation');transitionProfil(true,'parcours');}
 journeyButtons.forEach((b,i)=>b.addEventListener('click',()=>travelJourney(i)));journeyPrev.addEventListener('click',()=>travelJourney(journeyIndex-1));journeyNext.addEventListener('click',()=>travelJourney(journeyIndex+1));journeySkip.addEventListener('click',()=>arriveJourney(journeyGeneration,true));
 document.addEventListener('keydown',e=>{if(!document.body.classList.contains('journey-active')||!panel.hidden||journeyPhase!=='arrived'||e.target.closest?.('footer'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();travelJourney(journeyIndex+(e.key==='ArrowRight'?1:-1));}});
