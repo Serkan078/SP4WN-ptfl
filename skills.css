@@ -45,7 +45,7 @@
 .skill-logo-plate{position:absolute;left:50%;top:50%;translate:-50% -50%;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:72%;max-height:calc(100% - 24px)}
 .skill-card[data-skill="github"] img,.skill-showcase[data-skill="github"] img{filter:invert(1)}
 .skill-card[data-skill="laravel"][aria-pressed=true] .skill-card-image{background:radial-gradient(circle,#fff2 1px,transparent 1.4px) 0 0/6px 6px,#181818}
-.skill-card[data-skill="html"] .skill-card-image,.skill-card[data-skill="css"] .skill-card-image{background:radial-gradient(circle,#fff2 1px,transparent 1.4px) 0 0/6px 6px,#8c8c8c}
+.skill-card[data-skill="html"] .skill-card-image,.skill-card[data-skill="css"] .skill-card-image,.skill-card[data-skill="javascript"] .skill-card-image{background:radial-gradient(circle,#fff2 1px,transparent 1.4px) 0 0/6px 6px,#8c8c8c}
 .skills-group h2{font-size:clamp(11px,1.08vw,16px)}
 .skills-stars{width:clamp(55px,6.6vw,95px);top:-48px;right:-16px;max-height:125px}
 .skill-detail-head{padding-right:40px}
